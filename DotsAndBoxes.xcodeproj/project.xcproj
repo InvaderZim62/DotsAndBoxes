@@ -12,18 +12,33 @@
   },
   "files": [
     {
-      "kind": "folder",
+      "kind": "group",
       "path": "DotsAndBoxes",
-      "target-membership": [
-        "DotsAndBoxes",
-      ],
-      "membership-exceptions": [
+      "children": [
         {
-          "target": "DotsAndBoxes",
-          "exclusions": [
-            "Info.plist",
+          "kind": "variant-group",
+          "name": "Main.storyboard",
+          "target-membership": [
+            "DotsAndBoxes/resources",
+          ],
+          "children": [
+            {
+              "path": "Base.lproj/Main.storyboard",
+            },
           ],
         },
+        { "path": "ViewController.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
+        {
+          "kind": "group",
+          "path": "Supporting Files",
+          "children": [
+            { "path": "AppDelegate.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
+            { "path": "SceneDelegate.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
+            { "path": "LaunchScreen.storyboard", "target-membership": [ "DotsAndBoxes/resources" ] },
+            { "path": "Assets.xcassets", "target-membership": [ "DotsAndBoxes/resources" ] },
+          ],
+        },
+        { "path": "Info.plist" },
       ],
     }, {
       "kind": "group",
