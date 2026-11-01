@@ -28,6 +28,8 @@
           ],
         },
         { "path": "ViewController.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
+        { "path": "BoardView.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
+        { "path": "Board.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         {
           "kind": "group",
           "path": "Supporting Files",
