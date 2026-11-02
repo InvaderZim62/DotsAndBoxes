@@ -30,8 +30,8 @@ class ViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         print("viewDidLayoutSubviews")
-        let rows = Int(boardView.bounds.height / (Constant.dotSpacing))
-        let cols = Int(boardView.bounds.width / (Constant.dotSpacing))
+        let rows = Int(boardView.bounds.height / (Constant.dotSpacing)) - 1
+        let cols = Int(boardView.bounds.width / (Constant.dotSpacing)) - 1
         board = Board(rows: rows, cols: cols)
         boardView.rows = rows
         boardView.cols = cols  // set cols after rows, to run its didSet
@@ -40,7 +40,7 @@ class ViewController: UIViewController {
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
         let location = recognizer.location(in: boardView)
         let (rowColA, rowColB) = closestTwoRowCols(to: location)
-        boardView.toggleLineFrom(rowColA: rowColA, rowColB: rowColB)
+        boardView.toggleLineFrom(rowColA: rowColA, rowColB: rowColB)  // pws: need to update model, rather than boardView directly
     }
     
     private func closestTwoRowCols(to point: CGPoint) -> (RowCol, RowCol) {

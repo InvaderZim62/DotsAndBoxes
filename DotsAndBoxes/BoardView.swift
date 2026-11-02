@@ -29,10 +29,10 @@ class BoardView: UIView {
     }
     
     private func computeDotCenters() {
-        xOffset = (bounds.width - (CGFloat(cols - 1) * Constant.dotSpacing)) / 2
-        yOffset = (bounds.height - (CGFloat(rows - 1) * Constant.dotSpacing)) / 2
-        for col in 0..<cols {
-            for row in 0..<rows {
+        xOffset = (bounds.width - (CGFloat(cols) * Constant.dotSpacing)) / 2
+        yOffset = (bounds.height - (CGFloat(rows) * Constant.dotSpacing)) / 2
+        for col in 0..<cols + 1 {
+            for row in 0..<rows + 1 {
                 let rowCol = RowCol(row: row, col: col)
                 globalData.dotCenters[rowCol] = dotCenter(rowCol: rowCol)
             }
