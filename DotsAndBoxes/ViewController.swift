@@ -31,8 +31,7 @@ class ViewController: UIViewController {
         let rows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
         let cols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
         page = Page(rows: rows, cols: cols)
-        pageView.rows = rows
-        pageView.cols = cols  // set cols after rows, to run its didSet
+        updateViewFromModel()
     }
     
     private func updateViewFromModel() {

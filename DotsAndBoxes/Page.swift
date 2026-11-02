@@ -10,9 +10,9 @@
 import Foundation
 
 struct Page {
-    var rows = 0
-    var cols = 0
-    var boxes = [[Box]]()
+    var rows: Int
+    var cols: Int
+    var boxes: [[Box]]
     
     init(rows: Int = 0, cols: Int = 0) {
         self.rows = rows

@@ -9,26 +9,27 @@ import UIKit
 
 class PageView: UIView {
 
-    var rows = 0
-    var cols = 0 { didSet { computeDotCenters(); setNeedsDisplay() } }
-    var boxes = [[Box]]() { didSet { setNeedsDisplay() } }
-    var dotCenters = [RowCol: CGPoint]()
+    var boxes = [[Box]]() { didSet { computeDotCenters(); setNeedsDisplay() } }  // usage: boxes[row][col]
+    var dotCenters = [RowCol: CGPoint]()  // one more row and column than boxes
 
     private var xOffset: CGFloat = 0  // offsets used to center grid
     private var yOffset: CGFloat = 0
     
     private func computeDotCenters() {
-        xOffset = (bounds.width - (CGFloat(cols) * Constant.dotSpacing)) / 2
-        yOffset = (bounds.height - (CGFloat(rows) * Constant.dotSpacing)) / 2
-        for col in 0..<cols + 1 {
-            for row in 0..<rows + 1 {
+        guard dotCenters.isEmpty else { return }  // just do once
+        
+        xOffset = (bounds.width - (CGFloat(boxes[0].count) * Constant.dotSpacing)) / 2
+        yOffset = (bounds.height - (CGFloat(boxes.count) * Constant.dotSpacing)) / 2
+        
+        for row in 0..<boxes.count + 1 {
+            for col in 0..<boxes[0].count + 1 {
                 let rowCol = RowCol(row: row, col: col)
-                dotCenters[rowCol] = dotCenter(rowCol: rowCol)
+                dotCenters[rowCol] = dotCenterFor(rowCol: rowCol)
             }
         }
     }
     
-    private func dotCenter(rowCol: RowCol) -> CGPoint {
+    private func dotCenterFor(rowCol: RowCol) -> CGPoint {
         return CGPoint(x: CGFloat(rowCol.col) * Constant.dotSpacing + xOffset,
                        y: CGFloat(rowCol.row) * Constant.dotSpacing + yOffset)
     }
@@ -60,10 +61,8 @@ class PageView: UIView {
     }
     
     private func drawLines() {
-        guard !boxes.isEmpty else { return }
-        
-        for row in 0..<rows {
-            for col in 0..<cols {
+        for row in 0..<boxes.count {
+            for col in 0..<boxes[0].count {
                 // top row, top line
                 if row == 0, boxes[row][col].isSideLined[.top]! {
                     let dotA = RowCol(row: row, col: col)
