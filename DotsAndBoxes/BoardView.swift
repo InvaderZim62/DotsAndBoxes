@@ -7,33 +7,30 @@
 
 import UIKit
 
-struct BoardConst {
-    static let dotRadius: CGFloat = 3
-    static let dotSpacing: CGFloat = 40
-}
-
 class BoardView: UIView {
     
+    let globaleData = GlobalData.shared
+
+    var rows = 0
+    var cols = 0 { didSet { setNeedsDisplay() } }
+
+    private var xOffset: CGFloat = 0
+    private var yOffset: CGFloat = 0
+
     override func draw(_ rect: CGRect) {
         drawDots()
     }
     
     private func drawDots() {
-        let width = bounds.width
-        let height = bounds.height
-        
-        let cols = Int(width / (BoardConst.dotSpacing))
-        let rows = Int(height / (BoardConst.dotSpacing))
-        
-        let xOffset = (width - (CGFloat(cols - 1) * BoardConst.dotSpacing)) / 2  // offsets used to center grid
-        let yOffset = (height - (CGFloat(rows - 1) * BoardConst.dotSpacing)) / 2
-        
+        xOffset = (bounds.width - (CGFloat(cols - 1) * Constant.dotSpacing)) / 2  // offsets used to center grid
+        yOffset = (bounds.height - (CGFloat(rows - 1) * Constant.dotSpacing)) / 2
         for col in 0..<cols {
             for row in 0..<rows {
-                let dotCenter = CGPoint(x: CGFloat(col) * BoardConst.dotSpacing + xOffset,
-                                        y: CGFloat(row) * BoardConst.dotSpacing + yOffset)
+                let rowCol = RowCol(row: row, col: col)
+                let dotCenter = dotCenter(rowCol: rowCol)
+                globaleData.dotCenters[rowCol] = dotCenter
                 let circle = UIBezierPath(arcCenter: dotCenter,
-                                          radius: BoardConst.dotRadius,
+                                          radius: Constant.dotRadius,
                                           startAngle: 0,
                                           endAngle: .pi * 2,
                                           clockwise: true)
@@ -41,5 +38,10 @@ class BoardView: UIView {
                 circle.fill()
             }
         }
+    }
+    
+    private func dotCenter(rowCol: RowCol) -> CGPoint {
+        return CGPoint(x: CGFloat(rowCol.col) * Constant.dotSpacing + xOffset,
+                       y: CGFloat(rowCol.row) * Constant.dotSpacing + yOffset)
     }
 }
