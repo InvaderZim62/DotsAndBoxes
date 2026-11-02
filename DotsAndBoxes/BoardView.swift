@@ -9,13 +9,24 @@ import UIKit
 
 class BoardView: UIView {
     
-    let globaleData = GlobalData.shared
+    let globalData = GlobalData.shared
 
     var rows = 0
     var cols = 0 { didSet { computeDotCenters(); setNeedsDisplay() } }
-
+    
+    private var lineEnds = [(RowCol, RowCol)]() { didSet { setNeedsDisplay() } }
     private var xOffset: CGFloat = 0  // offsets used to center grid
     private var yOffset: CGFloat = 0
+    
+    func toggleLineFrom(rowColA: RowCol, rowColB: RowCol) {
+        if let index = lineEnds.firstIndex(where: { $0.0 == rowColA && $0.1 == rowColB }) {
+            lineEnds.remove(at: index)
+        } else if let index = lineEnds.firstIndex(where: { $0.0 == rowColB && $0.1 == rowColA }) {  // ends swapped
+            lineEnds.remove(at: index)
+        } else {
+            lineEnds.append((rowColA, rowColB))
+        }
+    }
     
     private func computeDotCenters() {
         xOffset = (bounds.width - (CGFloat(cols - 1) * Constant.dotSpacing)) / 2
@@ -23,7 +34,7 @@ class BoardView: UIView {
         for col in 0..<cols {
             for row in 0..<rows {
                 let rowCol = RowCol(row: row, col: col)
-                globaleData.dotCenters[rowCol] = dotCenter(rowCol: rowCol)
+                globalData.dotCenters[rowCol] = dotCenter(rowCol: rowCol)
             }
         }
     }
@@ -35,10 +46,11 @@ class BoardView: UIView {
 
     override func draw(_ rect: CGRect) {
         drawDots()
+        drawLines()
     }
     
     private func drawDots() {
-        for dotCenter in globaleData.dotCenters.values {
+        for dotCenter in globalData.dotCenters.values {
             let circle = UIBezierPath(arcCenter: dotCenter,
                                       radius: Constant.dotRadius,
                                       startAngle: 0,
@@ -46,6 +58,21 @@ class BoardView: UIView {
                                       clockwise: true)
             UIColor.black.setFill()
             circle.fill()
+        }
+    }
+    
+    private func drawLines() {
+        for (rowColA, rowColB) in lineEnds {
+            if let pointA = globalData.dotCenters[rowColA],
+               let pointB = globalData.dotCenters[rowColB] {
+                
+                let line = UIBezierPath()
+                line.move(to: pointA)
+                line.addLine(to: pointB)
+                UIColor.black.setStroke()
+                line.lineWidth = 3
+                line.stroke()
+            }
         }
     }
 }

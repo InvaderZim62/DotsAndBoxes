@@ -32,6 +32,7 @@
         { "path": "Board.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         { "path": "GlobalData.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         { "path": "StructsAndEnums.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
+        { "path": "Extensions.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         {
           "kind": "group",
           "path": "Supporting Files",

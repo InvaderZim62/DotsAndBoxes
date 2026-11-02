@@ -1,0 +1,50 @@
+//
+//  Extensions.swift
+//  DotsAndBoxes
+//
+//  Created by Phil Stern on 11/1/26.
+//
+
+import Foundation
+
+extension CGPoint {
+    // usage: CGPoint(x: 1, y: 2) + CGPoint(x: 3, y: 4)  // = CGPoint(x: 4, y: 6)
+    static func +(lhs: CGPoint, rhs: CGPoint) -> CGPoint {
+        CGPoint(x: lhs.x + rhs.x, y: lhs.y + rhs.y)
+    }
+    
+    // usage: CGPoint(x: 1, y: 2) - CGPoint(x: 3, y: 4)  // = CGPoint(x: -2, y: -2)
+    static func -(lhs: CGPoint, rhs: CGPoint) -> CGPoint {
+        CGPoint(x: lhs.x - rhs.x, y: lhs.y - rhs.y)
+    }
+    
+    // usage: CGPoint(x: 1, y: 2) += CGPoint(x: 3, y: 4)  // = CGPoint(x: 4, y: 6)
+    static func +=(lhs: inout CGPoint, rhs: CGPoint) {
+        lhs = lhs + rhs
+    }
+    
+    // usage: 3 * CGPoint(x: 1, y: 2)  // = CGPoint(x: 3, y: 6)
+    static func *(lhs: Double, rhs: CGPoint) -> CGPoint {
+        CGPoint(x: lhs * rhs.x, y: lhs * rhs.y)
+    }
+    
+    // usage: CGPoint(x: 1, y: 2).offsetBy(dx: 3, dy: 4)  // = CGPoint(x: 4, y: 6)
+    func offsetBy(dx: CGFloat, dy: CGFloat) -> CGPoint {
+        CGPoint(x: x + dx, y: y + dy)
+    }
+    
+    // usage: CGPoint(x: 3, y: 4)  // = 5
+    var magnitude: Double {
+        sqrt(x * x + y * y)
+    }
+    
+    // usage: CGPoint(x: 0, y: 0).distance(to: CGPoint(x: 3, y: 4))  // = 5
+    func distance(to point: CGPoint) -> Double {
+        sqrt(pow((self.x - point.x), 2) + pow((self.y - point.y), 2))
+    }
+    
+    // return bearing from -pi to +pi, where 0 is to the right, positive is clockwise
+    func bearing(to point: CGPoint) -> Double {
+        atan2(Double(point.y - self.y), Double(point.x - self.x))
+    }
+}

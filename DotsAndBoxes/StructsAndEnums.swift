@@ -7,9 +7,13 @@
 
 import Foundation
 
-struct RowCol: Hashable {
+struct RowCol: Hashable, CustomStringConvertible {
     var row: Int
     var col: Int
+    
+    var description: String {
+        "(\(row), \(col))"
+    }
 }
 
 struct Cell {
