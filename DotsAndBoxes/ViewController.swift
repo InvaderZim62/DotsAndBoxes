@@ -12,14 +12,20 @@ struct Constant {
     static let dotSpacing: CGFloat = 40
 }
 
+enum WhoseTurn {
+    case human, computer
+}
+
 class ViewController: UIViewController {
     
     var page: Page!
+    var whoseTurn: WhoseTurn!
 
     @IBOutlet weak var pageView: PageView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        whoseTurn = .human
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap))
         pageView.addGestureRecognizer(tap)
@@ -41,7 +47,7 @@ class ViewController: UIViewController {
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
-        page.toggleLineBetween(dotA: dotA, andDotB: dotB)
+        page.setLineBetween(dotA: dotA, andDotB: dotB, isToggle: false)
         updateViewFromModel()
     }
 }
