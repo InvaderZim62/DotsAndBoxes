@@ -1,5 +1,5 @@
 //
-//  BoardView.swift
+//  PageView.swift
 //  DotsAndBoxes
 //
 //  Created by Phil Stern on 11/1/26.
@@ -7,11 +7,11 @@
 
 import UIKit
 
-class BoardView: UIView {
+class PageView: UIView {
 
     var rows = 0
     var cols = 0 { didSet { computeDotCenters(); setNeedsDisplay() } }
-    var cells = [[Cell]]() { didSet { setNeedsDisplay() } }
+    var boxes = [[Box]]() { didSet { setNeedsDisplay() } }
     var dotCenters = [RowCol: CGPoint]()
 
     private var xOffset: CGFloat = 0  // offsets used to center grid
@@ -60,29 +60,30 @@ class BoardView: UIView {
     }
     
     private func drawLines() {
-        guard !cells.isEmpty else { return }
+        guard !boxes.isEmpty else { return }
+        
         for row in 0..<rows {
             for col in 0..<cols {
                 // top row, top line
-                if row == 0, cells[row][col].isSideLined[.north]! {
+                if row == 0, boxes[row][col].isSideLined[.top]! {
                     let dotA = RowCol(row: row, col: col)
                     let dotB = RowCol(row: row, col: col + 1)
                     drawLine(from: dotA, to: dotB)
                 }
-                // all cells, bottom line
-                if cells[row][col].isSideLined[.south]! {
+                // all boxes, bottom line
+                if boxes[row][col].isSideLined[.bottom]! {
                     let dotA = RowCol(row: row + 1, col: col)
                     let dotB = RowCol(row: row + 1, col: col + 1)
                     drawLine(from: dotA, to: dotB)
                 }
                 // left column, left line
-                if col == 0, cells[row][col].isSideLined[.west]! {
+                if col == 0, boxes[row][col].isSideLined[.left]! {
                     let dotA = RowCol(row: row, col: col)
                     let dotB = RowCol(row: row + 1, col: col)
                     drawLine(from: dotA, to: dotB)
                 }
-                // all cells, right line
-                if cells[row][col].isSideLined[.east]! {
+                // all boxes, right line
+                if boxes[row][col].isSideLined[.right]! {
                     let dotA = RowCol(row: row, col: col + 1)
                     let dotB = RowCol(row: row + 1, col: col + 1)
                     drawLine(from: dotA, to: dotB)
@@ -92,7 +93,9 @@ class BoardView: UIView {
     }
     
     private func drawLine(from dotA: RowCol, to dotB: RowCol) {
-        if let pointA = dotCenters[dotA], let pointB = dotCenters[dotB] {
+        if let pointA = dotCenters[dotA],
+           let pointB = dotCenters[dotB] {
+            
             let line = UIBezierPath()
             line.move(to: pointA)
             line.addLine(to: pointB)

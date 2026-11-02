@@ -14,35 +14,35 @@ struct Constant {
 
 class ViewController: UIViewController {
     
-    var board: Board!
+    var page: Page!
 
-    @IBOutlet weak var boardView: BoardView!
+    @IBOutlet weak var pageView: PageView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap))
-        boardView.addGestureRecognizer(tap)
+        pageView.addGestureRecognizer(tap)
     }
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         print("viewDidLayoutSubviews")
-        let rows = Int(boardView.bounds.height / (Constant.dotSpacing)) - 1
-        let cols = Int(boardView.bounds.width / (Constant.dotSpacing)) - 1
-        board = Board(rows: rows, cols: cols)
-        boardView.rows = rows
-        boardView.cols = cols  // set cols after rows, to run its didSet
+        let rows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
+        let cols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
+        page = Page(rows: rows, cols: cols)
+        pageView.rows = rows
+        pageView.cols = cols  // set cols after rows, to run its didSet
     }
     
     private func updateViewFromModel() {
-        boardView.cells = board.cells
+        pageView.boxes = page.boxes
     }
     
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
-        let location = recognizer.location(in: boardView)
-        let (dotA, dotB) = boardView.closestTwoDots(to: location)
-        board.toggleLineBetween(dotA: dotA, andDotB: dotB)
+        let location = recognizer.location(in: pageView)
+        let (dotA, dotB) = pageView.closestTwoDots(to: location)
+        page.toggleLineBetween(dotA: dotA, andDotB: dotB)
         updateViewFromModel()
     }
 }

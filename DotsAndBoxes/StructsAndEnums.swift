@@ -17,13 +17,13 @@ struct RowCol: Hashable, CustomStringConvertible {
 }
 
 enum Side {
-     case north, east, south, west
+     case top, right, bottom, left
 }
 
-struct Cell: CustomStringConvertible {
-    var isSideLined: [Side: Bool] = [.north: false, .east: false, .south: false, .west: false]
+struct Box: CustomStringConvertible {
+    var isSideLined: [Side: Bool] = [.top: false, .right: false, .bottom: false, .left: false]
     
     var description: String {
-        "\(isSideLined[.north]!) \(isSideLined[.east]!) \(isSideLined[.south]!) \(isSideLined[.west]!)"
+        "\(isSideLined[.top]!) \(isSideLined[.right]!) \(isSideLined[.bottom]!) \(isSideLined[.left]!)"
     }
 }
