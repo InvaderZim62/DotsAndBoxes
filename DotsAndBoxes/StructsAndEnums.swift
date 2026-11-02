@@ -16,9 +16,14 @@ struct RowCol: Hashable, CustomStringConvertible {
     }
 }
 
-struct Cell {
-    var isLineNorth = false
-    var isLineEast = false
-    var isLineSouth = false
-    var isLineWest = false
+enum Side {
+     case north, east, south, west
+}
+
+struct Cell: CustomStringConvertible {
+    var isSideLined: [Side: Bool] = [.north: false, .east: false, .south: false, .west: false]
+    
+    var description: String {
+        "\(isSideLined[.north]!) \(isSideLined[.east]!) \(isSideLined[.south]!) \(isSideLined[.west]!)"
+    }
 }

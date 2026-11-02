@@ -37,16 +37,21 @@ class ViewController: UIViewController {
         boardView.cols = cols  // set cols after rows, to run its didSet
     }
     
-    @objc private func handleTap(recognizer: UITapGestureRecognizer) {
-        let location = recognizer.location(in: boardView)
-        let (rowColA, rowColB) = closestTwoRowCols(to: location)
-        boardView.toggleLineFrom(rowColA: rowColA, rowColB: rowColB)  // pws: need to update model, rather than boardView directly
+    private func updateViewFromModel() {
+        boardView.cells = board.cells
     }
     
-    private func closestTwoRowCols(to point: CGPoint) -> (RowCol, RowCol) {
+    @objc private func handleTap(recognizer: UITapGestureRecognizer) {
+        let location = recognizer.location(in: boardView)
+        let (dotA, dotB) = closestTwoDots(to: location)
+        board.toggleLineBetween(dotA: dotA, andDotB: dotB)
+        updateViewFromModel()
+    }
+    
+    private func closestTwoDots(to point: CGPoint) -> (RowCol, RowCol) {
         let dotCentersSortedByDistanceToPoint = globalData.dotCenters.sorted { $0.value.distance(to: point) < $1.value.distance(to: point) }
-        let closestRowCol = dotCentersSortedByDistanceToPoint[0].key
-        let secondClosestRowCol = dotCentersSortedByDistanceToPoint[1].key
-        return (closestRowCol, secondClosestRowCol)
+        let dotA = dotCentersSortedByDistanceToPoint[0].key
+        let dotB = dotCentersSortedByDistanceToPoint[1].key
+        return (dotA, dotB)
     }
 }

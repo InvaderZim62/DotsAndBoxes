@@ -13,20 +13,10 @@ class BoardView: UIView {
 
     var rows = 0
     var cols = 0 { didSet { computeDotCenters(); setNeedsDisplay() } }
+    var cells = [[Cell]]() { didSet { setNeedsDisplay() } }
     
-    private var lineEnds = [(RowCol, RowCol)]() { didSet { setNeedsDisplay() } }
     private var xOffset: CGFloat = 0  // offsets used to center grid
     private var yOffset: CGFloat = 0
-    
-    func toggleLineFrom(rowColA: RowCol, rowColB: RowCol) {
-        if let index = lineEnds.firstIndex(where: { $0.0 == rowColA && $0.1 == rowColB }) {
-            lineEnds.remove(at: index)
-        } else if let index = lineEnds.firstIndex(where: { $0.0 == rowColB && $0.1 == rowColA }) {  // ends swapped
-            lineEnds.remove(at: index)
-        } else {
-            lineEnds.append((rowColA, rowColB))
-        }
-    }
     
     private func computeDotCenters() {
         xOffset = (bounds.width - (CGFloat(cols) * Constant.dotSpacing)) / 2
@@ -62,17 +52,47 @@ class BoardView: UIView {
     }
     
     private func drawLines() {
-        for (rowColA, rowColB) in lineEnds {
-            if let pointA = globalData.dotCenters[rowColA],
-               let pointB = globalData.dotCenters[rowColB] {
-                
-                let line = UIBezierPath()
-                line.move(to: pointA)
-                line.addLine(to: pointB)
-                UIColor.black.setStroke()
-                line.lineWidth = 3
-                line.stroke()
+        guard !cells.isEmpty else { return }
+        for row in 0..<rows {
+            for col in 0..<cols {
+                // top row, top line
+                if row == 0, cells[row][col].isSideLined[.north]! {
+                    let dotA = RowCol(row: row, col: col)
+                    let dotB = RowCol(row: row, col: col + 1)
+                    drawLine(from: dotA, to: dotB)
+                }
+                // all cells, bottom line
+                if cells[row][col].isSideLined[.south]! {
+                    let dotA = RowCol(row: row + 1, col: col)
+                    let dotB = RowCol(row: row + 1, col: col + 1)
+                    drawLine(from: dotA, to: dotB)
+                }
+                // left column, left line
+                if col == 0, cells[row][col].isSideLined[.west]! {
+                    let dotA = RowCol(row: row, col: col)
+                    let dotB = RowCol(row: row + 1, col: col)
+                    drawLine(from: dotA, to: dotB)
+                }
+                // all cells, right line
+                if cells[row][col].isSideLined[.east]! {
+                    let dotA = RowCol(row: row, col: col + 1)
+                    let dotB = RowCol(row: row + 1, col: col + 1)
+                    drawLine(from: dotA, to: dotB)
+                }
             }
+        }
+    }
+    
+    private func drawLine(from dotA: RowCol, to dotB: RowCol) {
+        if let pointA = globalData.dotCenters[dotA],
+           let pointB = globalData.dotCenters[dotB] {
+            
+            let line = UIBezierPath()
+            line.move(to: pointA)
+            line.addLine(to: pointB)
+            UIColor.black.setStroke()
+            line.lineWidth = 3
+            line.stroke()
         }
     }
 }
