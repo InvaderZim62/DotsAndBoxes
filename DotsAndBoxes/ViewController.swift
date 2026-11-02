@@ -14,8 +14,6 @@ struct Constant {
 
 class ViewController: UIViewController {
     
-    let globalData = GlobalData.shared
-    
     var board: Board!
 
     @IBOutlet weak var boardView: BoardView!
@@ -43,15 +41,8 @@ class ViewController: UIViewController {
     
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
         let location = recognizer.location(in: boardView)
-        let (dotA, dotB) = closestTwoDots(to: location)
+        let (dotA, dotB) = boardView.closestTwoDots(to: location)
         board.toggleLineBetween(dotA: dotA, andDotB: dotB)
         updateViewFromModel()
-    }
-    
-    private func closestTwoDots(to point: CGPoint) -> (RowCol, RowCol) {
-        let dotCentersSortedByDistanceToPoint = globalData.dotCenters.sorted { $0.value.distance(to: point) < $1.value.distance(to: point) }
-        let dotA = dotCentersSortedByDistanceToPoint[0].key
-        let dotB = dotCentersSortedByDistanceToPoint[1].key
-        return (dotA, dotB)
     }
 }

@@ -8,13 +8,12 @@
 import UIKit
 
 class BoardView: UIView {
-    
-    let globalData = GlobalData.shared
 
     var rows = 0
     var cols = 0 { didSet { computeDotCenters(); setNeedsDisplay() } }
     var cells = [[Cell]]() { didSet { setNeedsDisplay() } }
-    
+    var dotCenters = [RowCol: CGPoint]()
+
     private var xOffset: CGFloat = 0  // offsets used to center grid
     private var yOffset: CGFloat = 0
     
@@ -24,7 +23,7 @@ class BoardView: UIView {
         for col in 0..<cols + 1 {
             for row in 0..<rows + 1 {
                 let rowCol = RowCol(row: row, col: col)
-                globalData.dotCenters[rowCol] = dotCenter(rowCol: rowCol)
+                dotCenters[rowCol] = dotCenter(rowCol: rowCol)
             }
         }
     }
@@ -33,6 +32,15 @@ class BoardView: UIView {
         return CGPoint(x: CGFloat(rowCol.col) * Constant.dotSpacing + xOffset,
                        y: CGFloat(rowCol.row) * Constant.dotSpacing + yOffset)
     }
+    
+    func closestTwoDots(to point: CGPoint) -> (RowCol, RowCol) {
+        let dotCentersSortedByDistanceToPoint = dotCenters.sorted { $0.value.distance(to: point) < $1.value.distance(to: point) }
+        let dotA = dotCentersSortedByDistanceToPoint[0].key
+        let dotB = dotCentersSortedByDistanceToPoint[1].key
+        return (dotA, dotB)
+    }
+
+    // MARK: - Drawing
 
     override func draw(_ rect: CGRect) {
         drawDots()
@@ -40,7 +48,7 @@ class BoardView: UIView {
     }
     
     private func drawDots() {
-        for dotCenter in globalData.dotCenters.values {
+        for dotCenter in dotCenters.values {
             let circle = UIBezierPath(arcCenter: dotCenter,
                                       radius: Constant.dotRadius,
                                       startAngle: 0,
@@ -84,9 +92,7 @@ class BoardView: UIView {
     }
     
     private func drawLine(from dotA: RowCol, to dotB: RowCol) {
-        if let pointA = globalData.dotCenters[dotA],
-           let pointB = globalData.dotCenters[dotB] {
-            
+        if let pointA = dotCenters[dotA], let pointB = dotCenters[dotB] {
             let line = UIBezierPath()
             line.move(to: pointA)
             line.addLine(to: pointB)
