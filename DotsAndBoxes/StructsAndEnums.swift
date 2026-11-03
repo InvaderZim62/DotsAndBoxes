@@ -29,14 +29,14 @@ enum Side {
 }
 
 struct Box: CustomStringConvertible {
-    var isSideLined: [Side: Bool] = [.top: false, .right: false, .bottom: false, .left: false]  // usage: isSideLined[.right] = true
+    var isLineOn: [Side: Bool] = [.top: false, .right: false, .bottom: false, .left: false]  // usage: isSideLined[.right] = true
     var owner: Player?
     
     var isClosed: Bool {
-        isSideLined.values.allSatisfy(\.self)
+        isLineOn.values.allSatisfy(\.self)
     }
     
     var description: String {
-        "\(isSideLined[.top]!) \(isSideLined[.right]!) \(isSideLined[.bottom]!) \(isSideLined[.left]!)"
+        "\(isLineOn[.top]!) \(isLineOn[.right]!) \(isLineOn[.bottom]!) \(isLineOn[.left]!)"
     }
 }

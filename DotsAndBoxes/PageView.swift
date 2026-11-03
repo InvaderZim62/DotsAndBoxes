@@ -108,25 +108,25 @@ class PageView: UIView {
         for row in 0..<boxes.count {
             for col in 0..<boxes[0].count {
                 // top row, top line
-                if row == 0, boxes[row][col].isSideLined[.top]! {
+                if row == 0, boxes[row][col].isLineOn[.top]! {
                     let dotA = RowCol(row: row, col: col)
                     let dotB = RowCol(row: row, col: col + 1)
                     drawLine(from: dotA, to: dotB)
                 }
                 // all boxes, bottom line
-                if boxes[row][col].isSideLined[.bottom]! {
+                if boxes[row][col].isLineOn[.bottom]! {
                     let dotA = RowCol(row: row + 1, col: col)
                     let dotB = RowCol(row: row + 1, col: col + 1)
                     drawLine(from: dotA, to: dotB)
                 }
                 // left column, left line
-                if col == 0, boxes[row][col].isSideLined[.left]! {
+                if col == 0, boxes[row][col].isLineOn[.left]! {
                     let dotA = RowCol(row: row, col: col)
                     let dotB = RowCol(row: row + 1, col: col)
                     drawLine(from: dotA, to: dotB)
                 }
                 // all boxes, right line
-                if boxes[row][col].isSideLined[.right]! {
+                if boxes[row][col].isLineOn[.right]! {
                     let dotA = RowCol(row: row, col: col + 1)
                     let dotB = RowCol(row: row + 1, col: col + 1)
                     drawLine(from: dotA, to: dotB)

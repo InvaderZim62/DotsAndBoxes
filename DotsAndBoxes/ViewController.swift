@@ -40,7 +40,6 @@ class ViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if view.bounds != pastBounds {
-            print("viewDidLayoutSubviews")
             let rows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
             let cols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
             page = Page(rows: rows, cols: cols)
@@ -54,12 +53,14 @@ class ViewController: UIViewController {
     }
     
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
-//        guard whoseTurn == .human else { return }
+//        guard whoseTurn == .human else { return }  // pws: uncomment after implementing computerTurn()
         
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
-        page.setLineBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: false)
+        let boxClosed = page.setLineBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: true)
         updateViewFromModel()
-        whoseTurn.next()
+        if !boxClosed {
+            whoseTurn.next()
+        }
     }
 }
