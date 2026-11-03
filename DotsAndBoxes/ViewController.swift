@@ -12,16 +12,22 @@ struct Constant {
     static let dotSpacing: CGFloat = 40
 }
 
-enum WhoseTurn {
-    case human, computer
-}
-
 class ViewController: UIViewController {
     
     var page: Page!
-    var whoseTurn: WhoseTurn!
+    var isGameOver = false
+    var pastBounds = CGRect.zero
+    var whoseTurn: Player! {
+        didSet {
+            turnLabel.text = "\(whoseTurn.rawValue.capitalized)'s turn"
+            if whoseTurn == .computer && !isGameOver {
+//                computerMove()
+            }
+        }
+    }
 
     @IBOutlet weak var pageView: PageView!
+    @IBOutlet weak var turnLabel: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -33,11 +39,14 @@ class ViewController: UIViewController {
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        print("viewDidLayoutSubviews")
-        let rows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
-        let cols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
-        page = Page(rows: rows, cols: cols)
-        updateViewFromModel()
+        if view.bounds != pastBounds {
+            print("viewDidLayoutSubviews")
+            let rows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
+            let cols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
+            page = Page(rows: rows, cols: cols)
+            updateViewFromModel()
+            pastBounds = view.bounds
+        }
     }
     
     private func updateViewFromModel() {
@@ -45,9 +54,12 @@ class ViewController: UIViewController {
     }
     
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
+//        guard whoseTurn == .human else { return }
+        
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
-        page.setLineBetween(dotA: dotA, andDotB: dotB, isToggle: false)
+        page.setLineBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: false)
         updateViewFromModel()
+        whoseTurn.next()
     }
 }

@@ -17,21 +17,30 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vaN-8B-BIy" customClass="PageView" customModule="DotsAndBoxes" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="47" width="390" height="763"/>
+                                <rect key="frame" x="0.0" y="82" width="390" height="728"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Human's Turn" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d4m-hW-KQj">
+                                <rect key="frame" x="128.66666666666666" y="47" width="132.99999999999997" height="27"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="6dN-7C-tgB"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="fzB-Ll-DJB"/>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="gaw-BS-Vx6"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="mda-d3-YCP"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="d4m-hW-KQj" secondAttribute="bottom" constant="8" symbolic="YES" id="p4F-Hi-x6G"/>
+                            <constraint firstItem="d4m-hW-KQj" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="qWo-jc-vMq"/>
+                            <constraint firstItem="d4m-hW-KQj" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="u1i-Jm-V0L"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="pageView" destination="vaN-8B-BIy" id="4K1-0Q-cq4"/>
+                        <outlet property="turnLabel" destination="d4m-hW-KQj" id="BMo-jW-Q3L"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

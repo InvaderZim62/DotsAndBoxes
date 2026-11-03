@@ -9,12 +9,19 @@ import UIKit
 
 class PageView: UIView {
 
-    var boxes = [[Box]]() { didSet { computeDotCenters(); setNeedsDisplay() } }  // usage: boxes[row][col]
+    var boxes = [[Box]]() {  // usage: boxes[row][col]
+        didSet {
+            computeDotCenters()
+            createLabels()  // call after computeDotCenters computes offsets
+            setNeedsDisplay()
+        }
+    }
+    var ownerLabels = [RowCol: UILabel]()
     var dotCenters = [RowCol: CGPoint]()  // one more row and column than boxes
 
     private var xOffset: CGFloat = 0  // offsets used to center grid
     private var yOffset: CGFloat = 0
-    
+
     private func computeDotCenters() {
         guard dotCenters.isEmpty else { return }  // just do once
         
@@ -34,6 +41,42 @@ class PageView: UIView {
                        y: CGFloat(rowCol.row) * Constant.dotSpacing + yOffset)
     }
     
+    // rowCol is upper left corner of box
+    private func boxCenterFor(rowCol: RowCol) -> CGPoint {
+        return CGPoint(x: (CGFloat(rowCol.col) + 0.5) * Constant.dotSpacing + xOffset,
+                       y: (CGFloat(rowCol.row) + 0.5) * Constant.dotSpacing + yOffset)
+    }
+
+    private func createLabels() {
+        guard ownerLabels.isEmpty else { return }  // just do once
+        
+        for row in 0..<boxes.count {
+            for col in 0..<boxes[0].count {
+                let rowCol = RowCol(row: row, col: col)
+                let label = UILabel()  // position set in updateOwnerLabels, below
+                label.font = .boldSystemFont(ofSize: Constant.dotSpacing / 2)
+                ownerLabels[rowCol] = label
+                addSubview(label)
+            }
+        }
+    }
+    
+    private func updateOwnerLabels() {
+        for row in 0..<boxes.count {
+            for col in 0..<boxes[0].count {
+                let rowCol = RowCol(row: row, col: col)
+                let label = ownerLabels[rowCol]!
+                switch boxes[row][col].owner {
+                case .none: label.text = ""
+                case .human: label.text = "H"
+                case .computer: label.text = "C"
+                }
+                label.sizeToFit()
+                label.center = boxCenterFor(rowCol: rowCol)
+            }
+        }
+    }
+
     func closestTwoDots(to point: CGPoint) -> (RowCol, RowCol) {
         let dotCentersSortedByDistanceToPoint = dotCenters.sorted { $0.value.distance(to: point) < $1.value.distance(to: point) }
         let dotA = dotCentersSortedByDistanceToPoint[0].key
@@ -46,6 +89,7 @@ class PageView: UIView {
     override func draw(_ rect: CGRect) {
         drawDots()
         drawLines()
+        updateOwnerLabels()
     }
     
     private func drawDots() {

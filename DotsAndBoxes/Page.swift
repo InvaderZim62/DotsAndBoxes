@@ -20,57 +20,50 @@ struct Page {
         boxes = Array(repeating: Array(repeating: Box(), count: cols), count: rows)
     }
     
-    mutating func setLineBetween(dotA: RowCol, andDotB dotB: RowCol, isToggle: Bool) {
+    // set .isSideLined[side] for boxes adjacent to the line formed by two dots
+    mutating func setLineBetween(dotA: RowCol, andDotB dotB: RowCol, for player: Player, isToggle: Bool) {
         if dotA.row == dotB.row {
-            // horizontal line
+            // horizontal line - set upper and lower boxes
             let minCol = min(dotA.col, dotB.col)
             let upperBox = RowCol(row: dotA.row - 1, col: minCol)
             let lowerBox = RowCol(row: dotA.row, col: minCol)
             if upperBox.row >= 0 {
-                if isToggle {
-                    toggleBox(upperBox, side: .bottom)
-                } else {
-                    setBox(upperBox, side: .bottom)
-                }
-                print("upper box: \(upperBox), isSideLined (top, right, bottom, left): \(boxes[upperBox.row][upperBox.col])")
+                setBox(upperBox, side: .bottom, isToggle: isToggle)
             }
             if lowerBox.row < rows {
-                if isToggle {
-                    toggleBox(lowerBox, side: .top)
-                } else {
-                    setBox(lowerBox, side: .top)
-                }
-                print("lower box: \(lowerBox), isSideLined (top, right, bottom, left): \(boxes[lowerBox.row][lowerBox.col])")
+                setBox(lowerBox, side: .top, isToggle: isToggle)
             }
         } else {
-            // vertical line
+            // vertical line - set left and right boxes
             let minRow = min(dotA.row, dotB.row)
             let leftBox = RowCol(row: minRow, col: dotA.col - 1)
             let rightBox = RowCol(row: minRow, col: dotA.col)
             if leftBox.col >= 0 {
-                if isToggle {
-                    toggleBox(leftBox, side: .right)
-                } else {
-                    setBox(leftBox, side: .right)
-                }
-                print("left box: \(leftBox), isSideLined (top, right, bottom, left): \(boxes[leftBox.row][leftBox.col])")
+                setBox(leftBox, side: .right, isToggle: isToggle)
             }
             if rightBox.col < cols {
-                if isToggle {
-                    toggleBox(rightBox, side: .left)
-                } else {
-                    setBox(rightBox, side: .left)
-                }
-                print("right box: \(rightBox), isSideLined (top, right, bottom, left): \(boxes[rightBox.row][rightBox.col])")
+                setBox(rightBox, side: .left, isToggle: isToggle)
             }
+        }
+        markClosedBoxesFor(player: player)
+    }
+    
+    private mutating func setBox(_ box: RowCol, side: Side, isToggle: Bool) {
+        if isToggle {
+            boxes[box.row][box.col].isSideLined[side] = !boxes[box.row][box.col].isSideLined[side]!
+        } else {
+            boxes[box.row][box.col].isSideLined[side] = true
         }
     }
     
-    private mutating func toggleBox(_ box: RowCol, side: Side) {
-        boxes[box.row][box.col].isSideLined[side] = !boxes[box.row][box.col].isSideLined[side]!
-    }
-    
-    private mutating func setBox(_ box: RowCol, side: Side) {
-        boxes[box.row][box.col].isSideLined[side] = true
+    mutating func markClosedBoxesFor(player: Player) {
+        for row in 0..<rows {
+            for col in 0..<cols {
+                let box = boxes[row][col]
+                if box.owner == nil, box.isClosed {
+                    boxes[row][col].owner = player
+                }
+            }
+        }
     }
 }
