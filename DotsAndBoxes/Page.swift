@@ -18,6 +18,13 @@ struct Page: CustomStringConvertible {
         self.boxRows = boxRows
         self.boxCols = boxCols
         boxes = Array(repeating: Array(repeating: Box(), count: boxCols), count: boxRows)
+//        setupTest()
+    }
+    
+    mutating func setupTest() {
+        guard !boxes.isEmpty else { return }
+        boxes[0][0].isLineOn[.top] = true
+        boxes[0][0].isLineOn[.bottom] = true
     }
     
     func winner() -> Player? {
@@ -38,7 +45,10 @@ struct Page: CustomStringConvertible {
     // return true, if any box went from open to closed
     mutating func setAdjacentLinesBetween(dotA: RowCol, andDotB dotB: RowCol, for player: Player, isToggle: Bool) -> Bool {
         let moves = adjacentMovesForLineBetween(dotA: dotA, andDotB: dotB)
-        return setLinesForMoves(moves, for: player, isToggle: isToggle)
+        let didBoxClose = setLinesForMoves(moves, for: player, isToggle: isToggle)
+        print(self)
+        print("Human move: \(moves))")
+        return didBoxClose
     }
 
     // return adjacent moves for placing line between two dots
@@ -76,8 +86,6 @@ struct Page: CustomStringConvertible {
         var didBoxClose = false
         for move in moves {
             didBoxClose = setLineOn(move.side, of: move.boxRowCol, for: player, isToggle: isToggle) || didBoxClose
-            print(self)
-            print("Human Move: \(move))")
         }
         return didBoxClose
     }
@@ -110,7 +118,6 @@ struct Page: CustomStringConvertible {
     private func availableSequences(in boxes: [[Box]]) -> [[Move]] {
         var allSequences = [[Move]]()
         for move in availableOneSidedMoves(in: boxes) {
-            allSequences.append([move])  // move by itself is one sequence
             // make move and its adjacent move on a copy of boxes;
             var boxesCopy = boxes
             boxesCopy[move.boxRowCol.row][move.boxRowCol.col].isLineOn[move.side] = true
@@ -128,6 +135,8 @@ struct Page: CustomStringConvertible {
                     sequences.indices.forEach { sequences[$0].insert(contentsOf: [move], at: 0) }
                 }
                 allSequences.append(contentsOf: sequences)
+            } else {
+                allSequences.append([move])  // move by itself is one sequence, if it doesn't close a box
             }
         }
         return allSequences

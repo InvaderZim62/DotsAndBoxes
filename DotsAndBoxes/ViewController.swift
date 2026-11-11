@@ -66,7 +66,7 @@ class ViewController: UIViewController {
         if !boxClosed {
             whoseTurn.next()
         }
-    }
+   }
 
     private func checkProgress() {
         if let winner = page.winner() {
@@ -82,9 +82,9 @@ class ViewController: UIViewController {
     private func computerMove() {
         spinner.startAnimating()
         DispatchQueue.global(qos: .userInitiated).async {
-            //--------------------------------------------------
+            //-----------------------------------------------------------
             let moves = self.computer.bestMoveSequenceOn(page: self.page)
-            //--------------------------------------------------
+            //-----------------------------------------------------------
             DispatchQueue.main.async {
                 for move in moves {
                     var movePair = [move]
@@ -92,13 +92,13 @@ class ViewController: UIViewController {
                         movePair.append(adjacentMove)
                     }
                     _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
-                    self.updateViewFromModel()
-                    self.checkProgress()
-                    self.spinner.stopAnimating()
-                    self.whoseTurn.next()
-                    print(self.page)
-                    print("Computer Move: \(move)")
                 }
+                self.updateViewFromModel()
+                self.checkProgress()
+                self.spinner.stopAnimating()
+                self.whoseTurn.next()
+                print(self.page)
+                print("Computer Move: \(moves)")
             }
         }
     }

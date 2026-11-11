@@ -32,6 +32,8 @@ class Computer {
                 }
                 _ = pageCopy.setLinesForMoves(movePair, for: .computer, isToggle: false)  // also sets owner, if boxes close
             }
+//            print(pageCopy.description)
+//            print("\(player) move: \(movePair.last!))")
             // save scores at this level for tie-breaker, in case all deeper-levels return same score
             var score = pageCopy.netScore(for: player)
             thisLevelScores.append(score)
