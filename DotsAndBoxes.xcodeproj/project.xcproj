@@ -30,6 +30,7 @@
         { "path": "ViewController.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         { "path": "PageView.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         { "path": "Page.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
+        { "path": "Computer.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         { "path": "StructsAndEnums.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         { "path": "Extensions.swift", "target-membership": [ "DotsAndBoxes/compile-sources" ] },
         {

@@ -17,12 +17,27 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vaN-8B-BIy" customClass="PageView" customModule="DotsAndBoxes" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="82" width="390" height="728"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <rect key="frame" x="0.0" y="279" width="390" height="302.33333333333326"/>
+                                <subviews>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="LGI-GH-IRm">
+                                        <rect key="frame" x="176.66666666666666" y="132.66666666666669" width="37" height="37"/>
+                                    </activityIndicatorView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstItem="LGI-GH-IRm" firstAttribute="centerY" secondItem="vaN-8B-BIy" secondAttribute="centerY" id="0gO-PC-uLQ"/>
+                                    <constraint firstItem="LGI-GH-IRm" firstAttribute="centerX" secondItem="vaN-8B-BIy" secondAttribute="centerX" id="0qB-e7-muy"/>
+                                </constraints>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Human's Turn" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d4m-hW-KQj">
-                                <rect key="frame" x="128.66666666666666" y="47" width="132.99999999999997" height="27"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <rect key="frame" x="123.33333333333333" y="781.33333333333337" width="143.33333333333337" height="28.666666666666629"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Human Wins!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="I1T-uX-bPM">
+                                <rect key="frame" x="116.00000000000001" y="47" width="158.33333333333337" height="32"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="26"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -30,16 +45,20 @@
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="d4m-hW-KQj" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="0uk-z0-Ujv"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="6dN-7C-tgB"/>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="fzB-Ll-DJB"/>
+                            <constraint firstItem="I1T-uX-bPM" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="DpM-oM-hF0"/>
+                            <constraint firstItem="d4m-hW-KQj" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="SUt-1m-baL"/>
+                            <constraint firstItem="d4m-hW-KQj" firstAttribute="top" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="200" id="bqJ-2B-URU"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="mda-d3-YCP"/>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="d4m-hW-KQj" secondAttribute="bottom" constant="8" symbolic="YES" id="p4F-Hi-x6G"/>
-                            <constraint firstItem="d4m-hW-KQj" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="qWo-jc-vMq"/>
-                            <constraint firstItem="d4m-hW-KQj" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="u1i-Jm-V0L"/>
+                            <constraint firstItem="I1T-uX-bPM" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="nnG-Fc-np2"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="I1T-uX-bPM" secondAttribute="bottom" constant="200" id="o7w-by-sqE"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="messageLabel" destination="I1T-uX-bPM" id="jej-QG-kSz"/>
                         <outlet property="pageView" destination="vaN-8B-BIy" id="4K1-0Q-cq4"/>
+                        <outlet property="spinner" destination="LGI-GH-IRm" id="Xnq-fa-4AI"/>
                         <outlet property="turnLabel" destination="d4m-hW-KQj" id="BMo-jW-Q3L"/>
                     </connections>
                 </viewController>
@@ -51,6 +70,9 @@
     <resources>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray6Color">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

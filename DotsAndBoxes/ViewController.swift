@@ -10,27 +10,32 @@ import UIKit
 struct Constant {
     static let dotRadius: CGFloat = 3
     static let dotSpacing: CGFloat = 40
+    static let searchDepth: Int = 1
 }
 
 class ViewController: UIViewController {
     
-    var page: Page!
+    var page = Page()
+    let computer = Computer()
     var isGameOver = false
     var pastBounds = CGRect.zero
     var whoseTurn: Player! {
         didSet {
             turnLabel.text = "\(whoseTurn.rawValue.capitalized)'s turn"
             if whoseTurn == .computer && !isGameOver {
-//                computerMove()
+                computerMove()
             }
         }
     }
 
     @IBOutlet weak var pageView: PageView!
+    @IBOutlet weak var messageLabel: UILabel!
+    @IBOutlet weak var spinner: UIActivityIndicatorView!
     @IBOutlet weak var turnLabel: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        messageLabel.text = ""
         whoseTurn = .human
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap))
@@ -40,9 +45,9 @@ class ViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if view.bounds != pastBounds {
-            let rows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
-            let cols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
-            page = Page(rows: rows, cols: cols)
+            let boxRows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
+            let boxCols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
+            page = Page(boxRows: boxRows, boxCols: boxCols)
             updateViewFromModel()
             pastBounds = view.bounds
         }
@@ -53,14 +58,48 @@ class ViewController: UIViewController {
     }
     
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
-//        guard whoseTurn == .human else { return }  // pws: uncomment after implementing computerTurn()
-        
+        guard whoseTurn == .human else { return }
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
-        let boxClosed = page.setLineBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: true)
+        let boxClosed = page.setAdjacentLinesBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: true)
         updateViewFromModel()
         if !boxClosed {
             whoseTurn.next()
+        }
+    }
+
+    private func checkProgress() {
+        if let winner = page.winner() {
+            isGameOver = true
+            messageLabel.text = winner == .human ? "You won!" : "Computer won!"
+        } else {
+            messageLabel.text = ""
+        }
+    }
+    
+    // MARK: - Computer
+    
+    private func computerMove() {
+        spinner.startAnimating()
+        DispatchQueue.global(qos: .userInitiated).async {
+            //--------------------------------------------------
+            let moves = self.computer.bestMoveSequenceOn(page: self.page)
+            //--------------------------------------------------
+            DispatchQueue.main.async {
+                for move in moves {
+                    var movePair = [move]
+                    if let adjacentMove = move.adjacentMove(on: self.page) {
+                        movePair.append(adjacentMove)
+                    }
+                    _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
+                    self.updateViewFromModel()
+                    self.checkProgress()
+                    self.spinner.stopAnimating()
+                    self.whoseTurn.next()
+                    print(self.page)
+                    print("Computer Move: \(move)")
+                }
+            }
         }
     }
 }
