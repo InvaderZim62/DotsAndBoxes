@@ -54,47 +54,43 @@ struct Page: CustomStringConvertible {
         }
     }
     
-    // set lines on boxes adjacent to the line formed by two dots, and sets owners if boxes close
-    // return true, if any box went from open to closed
-    mutating func setAdjacentLinesBetween(dotA: RowCol, andDotB dotB: RowCol, for player: Player, isToggle: Bool) -> (Move,Bool) {
-        let moves = adjacentMovesForLineBetween(dotA: dotA, andDotB: dotB)
-        let didBoxClose = setLinesForMoves(moves, for: player, isToggle: isToggle)
-        print(self)
-        print("Human move: \(moves[0]))")
-        return (moves[0], didBoxClose)
+    func isMoveTaken(_ move: Move) -> Bool {
+        return boxes[move.boxRowCol.row][move.boxRowCol.col].isLineOn[move.side]!
     }
 
-    // return adjacent moves for placing line between two dots
+    // return adjacent moves for line between two dots
     // ex. box(0, 0) .right & box(0, 1) .left are the two moves associated with a vertical line between first two boxes
     func adjacentMovesForLineBetween(dotA: RowCol, andDotB dotB: RowCol) -> [Move] {
-        var moves = [Move]()  // equivalent move for line between dots
+        var adjacentMoves = [Move]()
         if dotA.row == dotB.row {
             // horizontal line - set upper and lower boxes
-            let minCol = min(dotA.col, dotB.col)
-            let upperBoxRowCol = RowCol(row: dotA.row - 1, col: minCol)
-            let lowerBoxRowCol = RowCol(row: dotA.row, col: minCol)
+            let boxCol = min(dotA.col, dotB.col)
+            let upperBoxRowCol = RowCol(row: dotA.row - 1, col: boxCol)
+            let lowerBoxRowCol = RowCol(row: dotA.row, col: boxCol)
+            // first and last rows don't have an adjacent box
             if upperBoxRowCol.row >= 0 {
-                moves.append(Move(boxRowCol: upperBoxRowCol, side: .bottom))
+                adjacentMoves.append(Move(boxRowCol: upperBoxRowCol, side: .bottom))
             }
             if lowerBoxRowCol.row < boxRows {
-                moves.append(Move(boxRowCol: lowerBoxRowCol, side: .top))
+                adjacentMoves.append(Move(boxRowCol: lowerBoxRowCol, side: .top))
             }
         } else {
             // vertical line - set left and right boxes
-            let minRow = min(dotA.row, dotB.row)
-            let leftBoxRowCol = RowCol(row: minRow, col: dotA.col - 1)
-            let rightBoxRowCol = RowCol(row: minRow, col: dotA.col)
+            let boxRow = min(dotA.row, dotB.row)
+            let leftBoxRowCol = RowCol(row: boxRow, col: dotA.col - 1)
+            let rightBoxRowCol = RowCol(row: boxRow, col: dotA.col)
+            // first and last columns don't have an adjacent box
             if leftBoxRowCol.col >= 0 {
-                moves.append(Move(boxRowCol: leftBoxRowCol, side: .right))
+                adjacentMoves.append(Move(boxRowCol: leftBoxRowCol, side: .right))
             }
             if rightBoxRowCol.col < boxCols {
-                moves.append(Move(boxRowCol: rightBoxRowCol, side: .left))
+                adjacentMoves.append(Move(boxRowCol: rightBoxRowCol, side: .left))
             }
         }
-        return moves
+        return adjacentMoves
     }
     
-    // sets lines on array of one-sided moves, and sets owners if boxes close
+    // set lines on one-sided moves, and set owners if boxes close
     mutating func setLinesForMoves(_ moves: [Move], for player: Player, isToggle: Bool) -> Bool {
         var didBoxClose = false
         for move in moves {

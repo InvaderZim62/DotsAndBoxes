@@ -67,11 +67,15 @@ class ViewController: UIViewController {
         guard whoseTurn == .human, isGameOver == false else { return }
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
-        let (move, boxClosed) = page.setAdjacentLinesBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: false)
-        mostRecentMove = move
+        let moves = page.adjacentMovesForLineBetween(dotA: dotA, andDotB: dotB)
+        if page.isMoveTaken(moves[0]) { return }
+        let isBoxClosed = page.setLinesForMoves(moves, for: .human, isToggle: false)
+        mostRecentMove = moves[0]
+        print(page)
+        print("Human move: \(moves[0]))")
         updateViewFromModel()
         checkProgress()
-        if !boxClosed {
+        if !isBoxClosed {
             whoseTurn.next()
         }
    }
