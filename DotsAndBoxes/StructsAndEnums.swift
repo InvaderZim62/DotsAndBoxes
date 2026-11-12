@@ -16,6 +16,10 @@ enum Player: String, CaseIterable {
     }
 }
 
+enum Winner {
+    case human, computer, tie
+}
+
 struct RowCol: Hashable, CustomStringConvertible {
     var row: Int
     var col: Int

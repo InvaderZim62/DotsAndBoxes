@@ -4,6 +4,9 @@
 //
 //  Created by Phil Stern on 11/1/26.
 //
+//  To do...
+//  - show most recent move in a different color
+//
 
 import UIKit
 
@@ -58,20 +61,29 @@ class ViewController: UIViewController {
     }
     
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
-        guard whoseTurn == .human else { return }
+        guard whoseTurn == .human, isGameOver == false else { return }
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
         let boxClosed = page.setAdjacentLinesBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: true)
         updateViewFromModel()
+        checkProgress()
         if !boxClosed {
             whoseTurn.next()
         }
    }
 
     private func checkProgress() {
-        if let winner = page.winner() {
+        if let winner = page.winner {
             isGameOver = true
-            messageLabel.text = winner == .human ? "You won!" : "Computer won!"
+            turnLabel.text = ""
+            switch winner {
+            case .human:
+                messageLabel.text = "You won!"
+            case .computer:
+                messageLabel.text = "Computer won!"
+            case .tie:
+                messageLabel.text = "It's a tie!"
+            }
         } else {
             messageLabel.text = ""
         }

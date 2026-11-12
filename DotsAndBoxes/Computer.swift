@@ -38,9 +38,16 @@ class Computer {
             var score = pageCopy.netScore(for: player)
             thisLevelScores.append(score)
             
-            if pageCopy.winner() == player {
-                // game winning move - set score to extreme
-                score = player == .computer ? 1000 : -1000
+            if let winner = pageCopy.winner {
+                // game over - set score to extreme
+                switch winner {
+                case .computer:
+                    score = 1000
+                case .human:
+                    score = -1000
+                case .tie:
+                    score = 0  // pws: not sure about this
+                }
                 thisLevelScores[thisLevelScores.endIndex - 1] = score  // replace this level score
             } else if level < Constant.searchDepth {
                 // not at search depth - go to next level (else keep this level score)

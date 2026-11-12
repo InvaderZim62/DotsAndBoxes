@@ -40,18 +40,18 @@ struct Page: CustomStringConvertible {
         boxes[0][3].isLineOn[.left] = true
     }
     
-    func winner() -> Player? {
-        let isHumanWinner = isWinner(.human)
-        let isComputerWinner = isWinner(.computer)
-        if !isHumanWinner && !isComputerWinner {
-            return nil
+    var winner: Winner? {
+        let humanBoxes = numberOfBoxes(for: .human)
+        let computerBoxes = numberOfBoxes(for: .computer)
+        if humanBoxes + computerBoxes < boxRows * boxCols {
+            return nil  // game not over
+        } else if humanBoxes > computerBoxes {
+            return .human
+        } else if computerBoxes > humanBoxes {
+            return .computer
         } else {
-            return isHumanWinner ? .human : .computer
+            return .tie
         }
-    }
-    
-    private func isWinner(_ player: Player) -> Bool {
-        numberOfBoxes(for: player) == boxRows * boxCols
     }
     
     // set lines on boxes adjacent to the line formed by two dots, and sets owners if boxes close
@@ -60,7 +60,7 @@ struct Page: CustomStringConvertible {
         let moves = adjacentMovesForLineBetween(dotA: dotA, andDotB: dotB)
         let didBoxClose = setLinesForMoves(moves, for: player, isToggle: isToggle)
         print(self)
-        print("Human move: \(moves))")
+        print("Human move: \(moves[0]))")
         return didBoxClose
     }
 
@@ -238,6 +238,8 @@ struct Page: CustomStringConvertible {
         }
         return string
     }
+    
+    // use next version of description for more thorough debugging
     
     //     0    1    2    3
     //   .---..   ..   ..---.
