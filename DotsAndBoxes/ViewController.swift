@@ -68,7 +68,7 @@ class ViewController: UIViewController {
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
         let moves = page.adjacentMovesForLineBetween(dotA: dotA, andDotB: dotB)
-        if page.isMoveTaken(moves[0]) { return }
+        guard !page.isMoveTaken(moves[0]) else { return }
         let isBoxClosed = page.setLinesForMoves(moves, for: .human, isToggle: false)
         mostRecentMove = moves[0]
         print(page)

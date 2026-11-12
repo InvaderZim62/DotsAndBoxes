@@ -112,31 +112,31 @@ class PageView: UIView {
     
     private func drawMostRecentMove() {
         guard let mostRecentMove else { return }
-        drawBox(at: mostRecentMove.boxRowCol.row, mostRecentMove.boxRowCol.col, color: .red)
+        drawBox(at: mostRecentMove.boxRowCol.row, mostRecentMove.boxRowCol.col, onlyDrawSide: mostRecentMove.side, color: .red)
     }
     
-    private func drawBox(at row: Int, _ col: Int, color: UIColor) {
+    private func drawBox(at row: Int, _ col: Int, onlyDrawSide: Side? = nil, color: UIColor) {
         let box = boxes[row][col]
         // top row, top line
-        if row == 0, box.isLineOn[.top]! {
+        if row == 0, box.isLineOn[.top]! && onlyDrawSide == nil || onlyDrawSide == .top {
             let dotA = RowCol(row: row, col: col)
             let dotB = RowCol(row: row, col: col + 1)
             drawLine(from: dotA, to: dotB, color: color)
         }
         // all boxes, bottom line
-        if box.isLineOn[.bottom]! {
+        if box.isLineOn[.bottom]! && onlyDrawSide == nil || onlyDrawSide == .bottom {
             let dotA = RowCol(row: row + 1, col: col)
             let dotB = RowCol(row: row + 1, col: col + 1)
             drawLine(from: dotA, to: dotB, color: color)
         }
         // left column, left line
-        if col == 0, box.isLineOn[.left]! {
+        if col == 0, box.isLineOn[.left]! && onlyDrawSide == nil || onlyDrawSide == .left {
             let dotA = RowCol(row: row, col: col)
             let dotB = RowCol(row: row + 1, col: col)
             drawLine(from: dotA, to: dotB, color: color)
         }
         // all boxes, right line
-        if box.isLineOn[.right]! {
+        if box.isLineOn[.right]! && onlyDrawSide == nil || onlyDrawSide == .right {
             let dotA = RowCol(row: row, col: col + 1)
             let dotB = RowCol(row: row + 1, col: col + 1)
             drawLine(from: dotA, to: dotB, color: color)
