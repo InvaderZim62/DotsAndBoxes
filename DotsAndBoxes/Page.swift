@@ -54,6 +54,10 @@ struct Page: CustomStringConvertible {
         }
     }
     
+    func isBoxOpenIn(_ boxes: [[Box]]) -> Bool {
+        boxes.flatMap { $0 }.filter { !$0.isClosed }.count > 0
+    }
+    
     func isMoveTaken(_ move: Move) -> Bool {
         return boxes[move.boxRowCol.row][move.boxRowCol.col].isLineOn[move.side]!
     }
@@ -135,7 +139,7 @@ struct Page: CustomStringConvertible {
                 boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isLineOn[adjacentMove.side] = true
                 didBoxClose = didBoxClose || boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isClosed
             }
-            if didBoxClose {
+            if didBoxClose && isBoxOpenIn(boxesCopy) {
                 // move closed a box - make another move (don't need to set boxes' owner)
                 //-----------------------------------------------
                 var sequences = availableSequences(in: boxesCopy)
