@@ -17,10 +17,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vaN-8B-BIy" customClass="PageView" customModule="DotsAndBoxes" customModuleProvider="target">
-                                <rect key="frame" x="80" y="307" width="230" height="243"/>
+                                <rect key="frame" x="60" y="267" width="270" height="323"/>
                                 <subviews>
                                     <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="LGI-GH-IRm">
-                                        <rect key="frame" x="96.666666666666657" y="103" width="37" height="37"/>
+                                        <rect key="frame" x="116.66666666666666" y="143" width="37" height="37"/>
                                     </activityIndicatorView>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemGray6Color"/>
@@ -46,13 +46,13 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="0uk-z0-Ujv"/>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="80" id="6dN-7C-tgB"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="60" id="6dN-7C-tgB"/>
                             <constraint firstItem="I1T-uX-bPM" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="DpM-oM-hF0"/>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="SUt-1m-baL"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="260" id="bqJ-2B-URU"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="vaN-8B-BIy" secondAttribute="trailing" constant="80" id="mda-d3-YCP"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="220" id="bqJ-2B-URU"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="vaN-8B-BIy" secondAttribute="trailing" constant="60" id="mda-d3-YCP"/>
                             <constraint firstItem="I1T-uX-bPM" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="20" id="nnG-Fc-np2"/>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="260" id="o7w-by-sqE"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="220" id="o7w-by-sqE"/>
                         </constraints>
                     </view>
                     <connections>

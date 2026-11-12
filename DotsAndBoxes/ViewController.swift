@@ -5,6 +5,7 @@
 //  Created by Phil Stern on 11/1/26.
 //
 //  To do...
+//  - computer always gives up boxes when level = 3
 //  - show most recent move in a different color
 //
 
@@ -21,6 +22,7 @@ class ViewController: UIViewController {
     var page = Page()
     let computer = Computer()
     var isGameOver = false
+    var mostRecentMove: Move!
     var pastBounds = CGRect.zero
     var whoseTurn: Player! {
         didSet {
@@ -57,6 +59,7 @@ class ViewController: UIViewController {
     }
     
     private func updateViewFromModel() {
+        pageView.mostRecentMove = mostRecentMove
         pageView.boxes = page.boxes
     }
     
@@ -64,7 +67,8 @@ class ViewController: UIViewController {
         guard whoseTurn == .human, isGameOver == false else { return }
         let location = recognizer.location(in: pageView)
         let (dotA, dotB) = pageView.closestTwoDots(to: location)
-        let boxClosed = page.setAdjacentLinesBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: true)
+        let (move, boxClosed) = page.setAdjacentLinesBetween(dotA: dotA, andDotB: dotB, for: whoseTurn, isToggle: false)
+        mostRecentMove = move
         updateViewFromModel()
         checkProgress()
         if !boxClosed {
@@ -82,7 +86,7 @@ class ViewController: UIViewController {
             case .computer:
                 messageLabel.text = "Computer won!"
             case .tie:
-                messageLabel.text = "It's a tie!"
+                messageLabel.text = "Tie game!"
             }
         } else {
             messageLabel.text = ""
@@ -104,13 +108,14 @@ class ViewController: UIViewController {
                         movePair.append(adjacentMove)
                     }
                     _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
+                    self.mostRecentMove = movePair[0]
                 }
+                print(self.page)
+                print("Computer Move: \(moves)")
                 self.updateViewFromModel()
                 self.checkProgress()
                 self.spinner.stopAnimating()
                 self.whoseTurn.next()
-                print(self.page)
-                print("Computer Move: \(moves)")
             }
         }
     }

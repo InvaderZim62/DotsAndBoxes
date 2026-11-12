@@ -56,12 +56,12 @@ struct Page: CustomStringConvertible {
     
     // set lines on boxes adjacent to the line formed by two dots, and sets owners if boxes close
     // return true, if any box went from open to closed
-    mutating func setAdjacentLinesBetween(dotA: RowCol, andDotB dotB: RowCol, for player: Player, isToggle: Bool) -> Bool {
+    mutating func setAdjacentLinesBetween(dotA: RowCol, andDotB dotB: RowCol, for player: Player, isToggle: Bool) -> (Move,Bool) {
         let moves = adjacentMovesForLineBetween(dotA: dotA, andDotB: dotB)
         let didBoxClose = setLinesForMoves(moves, for: player, isToggle: isToggle)
         print(self)
         print("Human move: \(moves[0]))")
-        return didBoxClose
+        return (moves[0], didBoxClose)
     }
 
     // return adjacent moves for placing line between two dots

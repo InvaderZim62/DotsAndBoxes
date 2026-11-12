@@ -9,10 +9,11 @@ import UIKit
 
 class PageView: UIView {
 
+    var mostRecentMove: Move!
     var boxes = [[Box]]() {  // usage: boxes[row][col]
         didSet {
-            computeDotCenters()
-            createLabels()  // call after computeDotCenters computes offsets
+            if dotCenters.isEmpty { computeDotCenters() }
+            if ownerLabels.isEmpty { createLabels() }  // call after computeDotCenters computes offsets
             setNeedsDisplay()
         }
     }
@@ -23,8 +24,6 @@ class PageView: UIView {
     private var yOffset: CGFloat = 0
 
     private func computeDotCenters() {
-        guard dotCenters.isEmpty else { return }  // just do once
-        
         xOffset = (bounds.width - (CGFloat(boxes[0].count) * Constant.dotSpacing)) / 2
         yOffset = (bounds.height - (CGFloat(boxes.count) * Constant.dotSpacing)) / 2
         
@@ -48,8 +47,6 @@ class PageView: UIView {
     }
 
     private func createLabels() {
-        guard ownerLabels.isEmpty else { return }  // just do once
-        
         for row in 0..<boxes.count {
             for col in 0..<boxes[0].count {
                 let rowCol = RowCol(row: row, col: col)
@@ -88,7 +85,8 @@ class PageView: UIView {
 
     override func draw(_ rect: CGRect) {
         drawDots()
-        drawLines()
+        drawBoxes()
+        drawMostRecentMove()
         updateOwnerLabels()
     }
     
@@ -104,45 +102,55 @@ class PageView: UIView {
         }
     }
     
-    private func drawLines() {
+    private func drawBoxes() {
         for row in 0..<boxes.count {
             for col in 0..<boxes[0].count {
-                // top row, top line
-                if row == 0, boxes[row][col].isLineOn[.top]! {
-                    let dotA = RowCol(row: row, col: col)
-                    let dotB = RowCol(row: row, col: col + 1)
-                    drawLine(from: dotA, to: dotB)
-                }
-                // all boxes, bottom line
-                if boxes[row][col].isLineOn[.bottom]! {
-                    let dotA = RowCol(row: row + 1, col: col)
-                    let dotB = RowCol(row: row + 1, col: col + 1)
-                    drawLine(from: dotA, to: dotB)
-                }
-                // left column, left line
-                if col == 0, boxes[row][col].isLineOn[.left]! {
-                    let dotA = RowCol(row: row, col: col)
-                    let dotB = RowCol(row: row + 1, col: col)
-                    drawLine(from: dotA, to: dotB)
-                }
-                // all boxes, right line
-                if boxes[row][col].isLineOn[.right]! {
-                    let dotA = RowCol(row: row, col: col + 1)
-                    let dotB = RowCol(row: row + 1, col: col + 1)
-                    drawLine(from: dotA, to: dotB)
-                }
+                drawBox(at: row, col, color: .black)
             }
         }
     }
     
-    private func drawLine(from dotA: RowCol, to dotB: RowCol) {
+    private func drawMostRecentMove() {
+        guard let mostRecentMove else { return }
+        drawBox(at: mostRecentMove.boxRowCol.row, mostRecentMove.boxRowCol.col, color: .red)
+    }
+    
+    private func drawBox(at row: Int, _ col: Int, color: UIColor) {
+        let box = boxes[row][col]
+        // top row, top line
+        if row == 0, box.isLineOn[.top]! {
+            let dotA = RowCol(row: row, col: col)
+            let dotB = RowCol(row: row, col: col + 1)
+            drawLine(from: dotA, to: dotB, color: color)
+        }
+        // all boxes, bottom line
+        if box.isLineOn[.bottom]! {
+            let dotA = RowCol(row: row + 1, col: col)
+            let dotB = RowCol(row: row + 1, col: col + 1)
+            drawLine(from: dotA, to: dotB, color: color)
+        }
+        // left column, left line
+        if col == 0, box.isLineOn[.left]! {
+            let dotA = RowCol(row: row, col: col)
+            let dotB = RowCol(row: row + 1, col: col)
+            drawLine(from: dotA, to: dotB, color: color)
+        }
+        // all boxes, right line
+        if box.isLineOn[.right]! {
+            let dotA = RowCol(row: row, col: col + 1)
+            let dotB = RowCol(row: row + 1, col: col + 1)
+            drawLine(from: dotA, to: dotB, color: color)
+        }
+    }
+    
+    private func drawLine(from dotA: RowCol, to dotB: RowCol, color: UIColor) {
         if let pointA = dotCenters[dotA],
            let pointB = dotCenters[dotB] {
             
             let line = UIBezierPath()
             line.move(to: pointA)
             line.addLine(to: pointB)
-            UIColor.black.setStroke()
+            color.setStroke()
             line.lineWidth = 3
             line.stroke()
         }
