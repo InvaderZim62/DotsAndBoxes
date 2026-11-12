@@ -18,13 +18,26 @@ struct Page: CustomStringConvertible {
         self.boxRows = boxRows
         self.boxCols = boxCols
         boxes = Array(repeating: Array(repeating: Box(), count: boxCols), count: boxRows)
-//        setupTest()
+//        boxCloseTest()
+//        doubleBoxCloseTest()
     }
     
-    mutating func setupTest() {
+    mutating func boxCloseTest() {
         guard !boxes.isEmpty else { return }
         boxes[0][0].isLineOn[.top] = true
         boxes[0][0].isLineOn[.bottom] = true
+    }
+    
+    mutating func doubleBoxCloseTest() {
+        guard !boxes.isEmpty else { return }
+        boxes[0][0].isLineOn[.right] = true
+        boxes[0][1].isLineOn[.left] = true
+        boxes[0][1].isLineOn[.bottom] = true
+        boxes[1][1].isLineOn[.top] = true
+        boxes[0][2].isLineOn[.bottom] = true
+        boxes[1][2].isLineOn[.top] = true
+        boxes[0][2].isLineOn[.right] = true
+        boxes[0][3].isLineOn[.left] = true
     }
     
     func winner() -> Player? {
@@ -121,11 +134,12 @@ struct Page: CustomStringConvertible {
             // make move and its adjacent move on a copy of boxes;
             var boxesCopy = boxes
             boxesCopy[move.boxRowCol.row][move.boxRowCol.col].isLineOn[move.side] = true
+            var didBoxClose = boxesCopy[move.boxRowCol.row][move.boxRowCol.col].isClosed
             if let adjacentMove = move.adjacentMove(on: self) {  // self needed for max rows and cols
-                var adjacentBox = boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col]
-                adjacentBox.isLineOn[adjacentMove.side] = true
+                boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isLineOn[adjacentMove.side] = true
+                didBoxClose = didBoxClose || boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isClosed
             }
-            if boxesCopy[move.boxRowCol.row][move.boxRowCol.col].isClosed {
+            if didBoxClose {
                 // move closed a box - make another move (don't need to set boxes' owner)
                 //-----------------------------------------------
                 var sequences = availableSequences(in: boxesCopy)
@@ -197,6 +211,7 @@ struct Page: CustomStringConvertible {
     // 2         | H |
     //   .   .   .---.   .
     
+    // draw top sides of top row boxes, left sides of left column boxes, and right and bottom sides of all boxes
     var description: String {
         var string = "\n     "
         string += Array(0..<boxCols).map { "\($0)" }.joined(separator: "   ")
@@ -223,4 +238,36 @@ struct Page: CustomStringConvertible {
         }
         return string
     }
+    
+    //     0    1    2    3
+    //   .---..   ..   ..---.
+    // 0 | C ||   ||
+    //   .---..   ..---..   .
+    //   .---..   ..---..   .
+    // 1 |                  |
+    //   .   ..---..---..   .
+    //   .   ..---..---..   .
+    // 2          || H ||
+    //   .   ..   ..---..   .
+    
+//    // draw all sides of all boxes
+//    var description: String {
+//        var string = "\n     "
+//        string += Array(0..<boxCols).map { "\($0)" }.joined(separator: "    ")
+//        for row in 0..<boxRows {
+//            var topString = "\n   "
+//            var midString = String(format: "\n%2d ", row)
+//            var bottomString = "\n   "
+//            for col in 0..<boxCols {
+//                let box = boxes[row][col]
+//                topString += box.isLineOn[.top]! ? ".---." : ".   ."
+//                bottomString += box.isLineOn[.bottom]! ? ".---." : ".   ."
+//                midString += box.isLineOn[.left]! ? "|" : " "
+//                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "H") "
+//                midString += box.isLineOn[.right]! ? "|" : " "
+//            }
+//            string += topString + midString + bottomString
+//        }
+//        return string
+//    }
 }
