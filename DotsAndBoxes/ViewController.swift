@@ -5,8 +5,6 @@
 //  Created by Phil Stern on 11/1/26.
 //
 //  To do...
-//  - computer always gives up boxes when level = 3
-//  - show most recent move in a different color
 //
 
 import UIKit
@@ -72,7 +70,9 @@ class ViewController: UIViewController {
         let isBoxClosed = page.setLinesForMoves(moves, for: .human, isToggle: false)
         mostRecentMove = moves[0]
         print(page)
+        print("--------------------------")
         print("Human move: \(moves[0]))")
+        print("--------------------------")
         updateViewFromModel()
         checkProgress()
         if !isBoxClosed {
@@ -92,8 +92,6 @@ class ViewController: UIViewController {
             case .tie:
                 messageLabel.text = "Tie game!"
             }
-        } else {
-            messageLabel.text = ""
         }
     }
     
@@ -115,11 +113,15 @@ class ViewController: UIViewController {
                     self.mostRecentMove = movePair[0]
                 }
                 print(self.page)
-                print("Computer Move: \(moves)")
+                print("----------------------------")
+                print("Computer Move: \(moves[0])")
+                print("----------------------------")
                 self.updateViewFromModel()
                 self.checkProgress()
                 self.spinner.stopAnimating()
-                self.whoseTurn.next()
+                if self.page.winner == nil {
+                    self.whoseTurn.next()
+                }
             }
         }
     }

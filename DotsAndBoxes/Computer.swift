@@ -30,14 +30,14 @@ class Computer {
                 if let adjacentMove = move.adjacentMove(on: pageCopy) {
                     movePair.append(adjacentMove)
                 }
-                _ = pageCopy.setLinesForMoves(movePair, for: .computer, isToggle: false)  // also sets owner, if boxes close
+                _ = pageCopy.setLinesForMoves(movePair, for: player, isToggle: false)  // also sets owner, if boxes close
             }
-//            print(pageCopy.description)
-//            print("\(player) move: \(movePair.last!))")
             // save scores at this level for tie-breaker, in case all deeper-levels return same score
             var score = pageCopy.netScore(for: player)
             thisLevelScores.append(score)
-            
+//            print(pageCopy.description)
+//            print("\(player) move: \(movePair.last!), score: \(score)")
+
             if let winner = pageCopy.winner {
                 // game over - set score to extreme
                 switch winner {

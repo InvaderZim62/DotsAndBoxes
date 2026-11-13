@@ -19,25 +19,33 @@ struct Page: CustomStringConvertible {
         self.boxCols = boxCols
         boxes = Array(repeating: Array(repeating: Box(), count: boxCols), count: boxRows)
 //        boxCloseTest()
-//        doubleBoxCloseTest()
+//        computerWinTest()
     }
     
     mutating func boxCloseTest() {
         guard !boxes.isEmpty else { return }
         boxes[0][0].isLineOn[.top] = true
         boxes[0][0].isLineOn[.bottom] = true
+        boxes[1][0].isLineOn[.top] = true
     }
     
-    mutating func doubleBoxCloseTest() {
+    mutating func computerWinTest() {
         guard !boxes.isEmpty else { return }
-        boxes[0][0].isLineOn[.right] = true
-        boxes[0][1].isLineOn[.left] = true
-        boxes[0][1].isLineOn[.bottom] = true
-        boxes[1][1].isLineOn[.top] = true
-        boxes[0][2].isLineOn[.bottom] = true
-        boxes[1][2].isLineOn[.top] = true
-        boxes[0][2].isLineOn[.right] = true
-        boxes[0][3].isLineOn[.left] = true
+        closeBox(RowCol(row: 0, col: 0), for: .computer)
+        closeBox(RowCol(row: 0, col: 1), for: .human)
+        boxes[1][0].isLineOn[.left] = true
+        boxes[1][1].isLineOn[.right] = true
+        boxes[1][1].isLineOn[.bottom] = true
+    }
+    
+    mutating func closeBox(_ rowCol: RowCol, for player: Player) {
+        for side in Side.allCases {
+            boxes[rowCol.row][rowCol.col].isLineOn[side] = true
+            if let adjacentMove = Move(boxRowCol: rowCol, side: side).adjacentMove(on: self) {
+                _ = setLinesForMoves([adjacentMove], for: player, isToggle: false)
+            }
+        }
+        boxes[rowCol.row][rowCol.col].owner = player
     }
     
     var winner: Winner? {
@@ -103,7 +111,7 @@ struct Page: CustomStringConvertible {
         return didBoxClose
     }
 
-    // set one line only (not adjacent boxes' line);
+    // set one line only (not adjacent boxes' line), and owner if box closed;
     // return true if box went from open to closed
     private mutating func setLineOn(_ side: Side, of boxRowCol: RowCol, for player: Player, isToggle: Bool) -> Bool {
         let isOpenPast = !boxes[boxRowCol.row][boxRowCol.col].isClosed
@@ -192,6 +200,7 @@ struct Page: CustomStringConvertible {
         return moves
     }
     
+    // higher is better
     func netScore(for player: Player) -> Int {
         numberOfBoxes(for: player) - numberOfBoxes(for: player.other)
     }
