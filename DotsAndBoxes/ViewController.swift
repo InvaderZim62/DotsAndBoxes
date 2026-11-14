@@ -11,8 +11,8 @@ import UIKit
 
 struct Constant {
     static let dotRadius: CGFloat = 3
-    static let dotSpacing: CGFloat = 40
-    static let searchDepth: Int = 1
+    static let dotSpacing: CGFloat = 60
+    static let searchDepth: Int = 3
 }
 
 class ViewController: UIViewController {

@@ -35,14 +35,16 @@ class Computer {
             // save scores at this level for tie-breaker, in case all deeper-levels return same score
             var score = pageCopy.netScore(for: player)
             thisLevelScores.append(score)
-//            print(pageCopy.description)
-//            print("\(player) move: \(movePair.last!), score: \(score)")
 
             if let winner = pageCopy.winner {
                 // game over - set score to extreme
                 switch winner {
                 case .computer:
                     score = 1000
+                    if level == 1 {
+                        bestSequence = moveSequence
+                        return score  // next move wins - stop searching
+                    }
                 case .human:
                     score = -1000
                 case .tie:
