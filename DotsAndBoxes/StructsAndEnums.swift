@@ -20,23 +20,26 @@ enum Winner {
     case human, computer, tie
 }
 
-struct RowCol: Hashable, CustomStringConvertible {
+struct RowCol: Comparable, Hashable, CustomStringConvertible {
     var row: Int
     var col: Int
     
     static let zero = RowCol(row: 0, col: 0)
-//    static let none = RowCol(row: -1, col: -1)
-
+    
+    static func <(lhs: RowCol, rhs: RowCol) -> Bool {
+        return lhs.row < rhs.row || (lhs.row == rhs.row && lhs.col < rhs.col)
+    }
+    
     var description: String {
         "(\(row), \(col))"
     }
 }
 
-enum Side: CaseIterable {
+enum Side: Comparable, CaseIterable {
     case top, right, bottom, left
 }
 
-struct Move : CustomStringConvertible{
+struct Move: Comparable, Hashable, CustomStringConvertible {  // Comparable for [Move].sorted(), Hashable for Set([Move])
     var boxRowCol: RowCol
     var side: Side
     
@@ -60,6 +63,10 @@ struct Move : CustomStringConvertible{
             }
         }
         return nil
+    }
+    
+    static func <(lhs: Move, rhs: Move) -> Bool {
+        return lhs.boxRowCol < rhs.boxRowCol || (lhs.boxRowCol == rhs.boxRowCol && lhs.side < rhs.side)
     }
     
     var description: String {

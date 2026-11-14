@@ -132,7 +132,13 @@ struct Page: CustomStringConvertible {
         //----------------------------------------
         sequences += availableSequences(in: boxes)
         //----------------------------------------
-        return sequences
+        // eliminate sequences of the same moves in different order (giving same result)
+        // note: the unique sequences must be returned in their original order
+        let sortedSequences = sequences.map { $0.sorted() }
+        let uniqueSortedSequences = Array(Set(sortedSequences))
+        let indicesOfUniqueSortedSequences = uniqueSortedSequences.map { sortedSequences.firstIndex(of: $0) }
+        let uniqueSequences = indicesOfUniqueSortedSequences.map { sequences[$0!] }
+        return uniqueSequences
     }
     
     // sequences of one-sided moves
