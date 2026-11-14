@@ -165,35 +165,34 @@ struct Page: CustomStringConvertible {
     }
 
     // one-sided moves, to prevent repeating (adjacent moves can be obtained with Move.adjacentMove);
-    // left sides of left column boxes, top sides of top row boxes, and right and bottom sides of all boxes
+    // horizontal moves followed by vertical moves (top to bottom, left-to-right)
     func availableOneSidedMoves(in boxes: [[Box]]) -> [Move] {
         var moves = [Move]()
-        // left column, left side
-        for boxRow in 0..<boxRows {
-            let boxRowCol = RowCol(row: boxRow, col: 0)
-            let box = boxes[boxRow][0]
-            if box.isLineOn[.left] == false {
-                moves.append(Move(boxRowCol: boxRowCol, side: .left))
-            }
-        }
         // top row, top side
         for boxCol in 0..<boxCols {
-            let boxRowCol = RowCol(row: 0, col: boxCol)
-            let box = boxes[0][boxCol]
-            if box.isLineOn[.top] == false {
-                moves.append(Move(boxRowCol: boxRowCol, side: .top))
+            if boxes[0][boxCol].isLineOn[.top] == false {
+                moves.append(Move(boxRowCol: RowCol(row: 0, col: boxCol), side: .top))
             }
         }
-        // all boxes, right and bottom sides
+        // all boxes, bottom side
         for boxRow in 0..<boxRows {
             for boxCol in 0..<boxCols {
-                let boxRowCol = RowCol(row: boxRow, col: boxCol)
-                let box = boxes[boxRow][boxCol]
-                if box.isLineOn[.right] == false {
-                    moves.append(Move(boxRowCol: boxRowCol, side: .right))
+                if boxes[boxRow][boxCol].isLineOn[.bottom] == false {
+                    moves.append(Move(boxRowCol: RowCol(row: boxRow, col: boxCol), side: .bottom))
                 }
-                if box.isLineOn[.bottom] == false {
-                    moves.append(Move(boxRowCol: boxRowCol, side: .bottom))
+            }
+        }
+        // left column, left side
+        for boxRow in 0..<boxRows {
+            if boxes[boxRow][0].isLineOn[.left] == false {
+                moves.append(Move(boxRowCol: RowCol(row: boxRow, col: 0), side: .left))
+            }
+        }
+        // all boxes, right side
+        for boxCol in 0..<boxCols {
+            for boxRow in 0..<boxRows {
+                if boxes[boxRow][boxCol].isLineOn[.right] == false {
+                    moves.append(Move(boxRowCol: RowCol(row: boxRow, col: boxCol), side: .right))
                 }
             }
         }
@@ -248,6 +247,34 @@ struct Page: CustomStringConvertible {
         return string
     }
     
+    // this version indents the printed page by the computer move search level
+    func description(indent: String) -> String {
+        var string = "\n     "
+        string += (indent + Array(0..<boxCols).map { "\($0)" }.joined(separator: "   "))
+        for row in 0..<boxRows {
+            var topString = "\n\(indent)   ."
+            var midString = String(format: "\n\(indent)%2d ", row)
+            var bottomString = "\n\(indent)   "
+            for col in 0..<boxCols {
+                let box = boxes[row][col]
+                if row == 0 {
+                    topString += box.isLineOn[.top]! ? "---." : "   ."
+                } else {
+                    topString = indent
+                }
+                if col == 0 {
+                    midString += box.isLineOn[.left]! ? "|" : " "
+                    bottomString += "."
+                }
+                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "H") "
+                midString += box.isLineOn[.right]! ? "|" : " "
+                bottomString += box.isLineOn[.bottom]! ? "---." : "   ."
+            }
+            string += topString + midString + bottomString
+        }
+        return string
+    }
+
     // use next version of description for more thorough debugging
     
     //     0    1    2    3
