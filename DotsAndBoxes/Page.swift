@@ -62,7 +62,7 @@ struct Page: CustomStringConvertible {
         }
     }
     
-    func isBoxOpenIn(_ boxes: [[Box]]) -> Bool {
+    func isAnyBoxOpenIn(_ boxes: [[Box]]) -> Bool {
         boxes.flatMap { $0 }.filter { !$0.isClosed }.count > 0
     }
     
@@ -127,18 +127,13 @@ struct Page: CustomStringConvertible {
 
     // MARK: - Computer
     
-    func availableSequences() -> [[Move]] {  // pws: this intermediate func may not be necessary
+    // all possible open moves, plus all possible consecutive box closures, followed by an open move
+    func availableSequences() -> [[Move]] {
         var sequences = [[Move]]()
         //----------------------------------------
         sequences += availableSequences(in: boxes)
         //----------------------------------------
-        // eliminate sequences of the same moves in different order (giving same result)
-        // note: the unique sequences must be returned in their original order
-        let sortedSequences = sequences.map { $0.sorted() }
-        let uniqueSortedSequences = Array(Set(sortedSequences))
-        let indicesOfUniqueSortedSequences = uniqueSortedSequences.map { sortedSequences.firstIndex(of: $0) }
-        let uniqueSequences = indicesOfUniqueSortedSequences.map { sequences[$0!] }
-        return uniqueSequences
+        return uniqueSequences(from: sequences)
     }
     
     // sequences of one-sided moves
@@ -153,7 +148,7 @@ struct Page: CustomStringConvertible {
                 boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isLineOn[adjacentMove.side] = true
                 didBoxClose = didBoxClose || boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isClosed
             }
-            if didBoxClose && isBoxOpenIn(boxesCopy) {
+            if didBoxClose && isAnyBoxOpenIn(boxesCopy) {
                 // move closed a box - make another move (don't need to set boxes' owner)
                 //-----------------------------------------------
                 var sequences = availableSequences(in: boxesCopy)
@@ -164,10 +159,24 @@ struct Page: CustomStringConvertible {
                 }
                 allSequences.append(contentsOf: sequences)
             } else {
-                allSequences.append([move])  // move by itself is one sequence, if it doesn't close a box
+                allSequences.append([move])  // move by itself is one sequence, if it doesn't close a box (or if closes last box)
             }
         }
         return allSequences
+    }
+    
+    // eliminate sequences of the same moves in different order (giving same results)
+    // notes:
+    // - the unique sequences must be returned in their original order
+    // - near end of game for 5x6 dots using searchDepth 2, there can be
+    //   2 million sequences (~2500 unique), resulting in extremely slow play
+    private func uniqueSequences(from sequences: [[Move]]) -> [[Move]] {
+        let sortedSequences = sequences.map { $0.sorted() }
+        let uniqueSortedSequences = Array(Set(sortedSequences))
+        let indicesOfUniqueSortedSequences = uniqueSortedSequences.map { sortedSequences.firstIndex(of: $0) }
+        let uniqueSequences = indicesOfUniqueSortedSequences.map { sequences[$0!] }
+        print("\(uniqueSequences.count)/\(sequences.count)")
+        return uniqueSequences
     }
 
     // one-sided moves, to prevent repeating (adjacent moves can be obtained with Move.adjacentMove);

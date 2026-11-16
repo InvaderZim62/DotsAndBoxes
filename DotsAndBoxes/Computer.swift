@@ -4,13 +4,61 @@
 //
 //  Created by Phil Stern on 11/3/26.
 //
+//  Best move is a recursive algorithm that determines the computer move giving best board
+//  position (score), assuming the human will move to minimize computer's advantage.  It uses
+//  a brute-force approach by looking at all possible moves and counter-moves and assigning
+//  a score to the final board positions.  The scores are returned to the top, alternating
+//  between maximizing and minimizing scores based on whose turn it is (see diagrams, below).
+//
+//  Moves:
+//
+//    level      ,----'-----,
+//      1        C1         C2       all computer moves
+//              / \        / \
+//      2      H   H      H   H      all human counter-moves
+//            / \ / \    / \ / \
+//      3    C  C C  C  C  C C  C    all computer counter-counter-moves
+//
+//  Scores: (start from the bottom)
+//                    C1             best move
+//    level      ,----'-----,
+//      1        4          3        return move with highest score to top
+//              / \        / \
+//      2      4   5      3   6      return lowest scores to level 1 (assumes human plays defensively)
+//            / \ / \    / \ / \
+//      3    3  4 2  5  1  3 6  4    compute scores - return highest scores to level 2
+//
+//  Note: use an odd searchDepth, so algorithm stops going deeper on computer's turn
+//
+//================================
+//        searchDepth = 2
+//================================
+//  Moves:
+//
+//    level      ,----'-----,
+//      1        C1         C2       all computer moves
+//              / \        / \
+//      2      H   H      H   H      all human counter-moves
+//
+//  Scores: (start from the bottom)
+//                    C1             best move
+//    level      ,----'-----,
+//      1        5          6        return move with lowest score to top
+//              / \        / \
+//      2      4   5      3   6      return highest scores to level 1 (assumes human plays offensively)
+//
+//  Note: availableSequences are just as large as searchDepth = 3, but not computed as many times
+//
 
 import UIKit
 
 class Computer {
+    
+    var count = 0
 
     func bestMoveSequenceOn(page: Page) -> [Move] {
         var bestSequence = [Move(boxRowCol: .zero, side: .top)]
+        count = 0
         //---------------------------------------------------------------------------------------
         _ = tryMoves(player: .computer, page: page, level: 1, bestSequence: &bestSequence)
         //---------------------------------------------------------------------------------------
@@ -18,15 +66,16 @@ class Computer {
     }
     
     private func tryMoves(player: Player, page: Page, level: Int, bestSequence: inout [Move]) -> Int {
+        count += 1
+        print("\(count) - ", terminator: "")
         var bestScore = player == .computer ? -1000 : 1000  // computer seeks max deep score, player seeks min deep score
         let availableSequences = page.availableSequences()
         var thisLevelScores = [Int]()
         var deeperLevelScores = [Int]()
         for moveSequence in availableSequences {
             var pageCopy = page  // use a fresh copy before making each move
-            var movePair = [Move]()
             for move in moveSequence {
-                movePair.append(move)
+                var movePair = [move]
                 if let adjacentMove = move.adjacentMove(on: pageCopy) {
                     movePair.append(adjacentMove)
                 }
