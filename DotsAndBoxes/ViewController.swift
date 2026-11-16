@@ -4,8 +4,6 @@
 //
 //  Created by Phil Stern on 11/1/26.
 //
-//  To do...
-//
 
 import UIKit
 
@@ -13,6 +11,7 @@ struct Constant {
     static let dotRadius: CGFloat = 3
     static let dotSpacing: CGFloat = 50
     static let searchDepth: Int = 3
+    static var moveDelay: TimeInterval = 0.5
 }
 
 class ViewController: UIViewController {
@@ -84,6 +83,8 @@ class ViewController: UIViewController {
         if let winner = page.winner {
             isGameOver = true
             turnLabel.text = ""
+            mostRecentMove = nil
+            updateViewFromModel()
             switch winner {
             case .human:
                 messageLabel.text = "You won!"
@@ -103,24 +104,27 @@ class ViewController: UIViewController {
             //-----------------------------------------------------------
             let moves = self.computer.bestMoveSequenceOn(page: self.page)
             //-----------------------------------------------------------
-            DispatchQueue.main.async {
-                for move in moves {
+            for (index, move) in moves.enumerated() {
+                let delay = Double(index) * Constant.moveDelay
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
                     var movePair = [move]
                     if let adjacentMove = move.adjacentMove(on: self.page) {
                         movePair.append(adjacentMove)
                     }
                     _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
                     self.mostRecentMove = movePair[0]
+                    self.updateViewFromModel()
                     print(self.page)
                     print("----------------------------")
                     print("Computer Move: \(move)")
                     print("----------------------------")
-                }
-                self.updateViewFromModel()
-                self.checkProgress()
-                self.spinner.stopAnimating()
-                if self.page.winner == nil {
-                    self.whoseTurn.next()
+                    if index == moves.count - 1 {
+                        self.checkProgress()
+                        self.spinner.stopAnimating()
+                        if self.page.winner == nil {
+                            self.whoseTurn.next()
+                        }
+                    }
                 }
             }
         }

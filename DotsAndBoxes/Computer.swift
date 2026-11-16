@@ -30,25 +30,6 @@
 //
 //  Note: use an odd searchDepth, so algorithm stops going deeper on computer's turn
 //
-//================================
-//        searchDepth = 2
-//================================
-//  Moves:
-//
-//    level      ,----'-----,
-//      1        C1         C2       all computer moves
-//              / \        / \
-//      2      H   H      H   H      all human counter-moves
-//
-//  Scores: (start from the bottom)
-//                    C1             best move
-//    level      ,----'-----,
-//      1        5          6        return move with lowest score to top
-//              / \        / \
-//      2      4   5      3   6      return highest scores to level 1 (assumes human plays offensively)
-//
-//  Note: availableSequences are just as large as searchDepth = 3, but not computed as many times
-//
 
 import UIKit
 
