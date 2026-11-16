@@ -11,7 +11,7 @@ import UIKit
 
 struct Constant {
     static let dotRadius: CGFloat = 3
-    static let dotSpacing: CGFloat = 60
+    static let dotSpacing: CGFloat = 50
     static let searchDepth: Int = 3
 }
 
@@ -111,11 +111,11 @@ class ViewController: UIViewController {
                     }
                     _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
                     self.mostRecentMove = movePair[0]
+                    print(self.page)
+                    print("----------------------------")
+                    print("Computer Move: \(move)")
+                    print("----------------------------")
                 }
-                print(self.page)
-                print("----------------------------")
-                print("Computer Move: \(moves[0])")
-                print("----------------------------")
                 self.updateViewFromModel()
                 self.checkProgress()
                 self.spinner.stopAnimating()

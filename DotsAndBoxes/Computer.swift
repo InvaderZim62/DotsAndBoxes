@@ -53,12 +53,9 @@
 import UIKit
 
 class Computer {
-    
-    var count = 0
 
     func bestMoveSequenceOn(page: Page) -> [Move] {
         var bestSequence = [Move(boxRowCol: .zero, side: .top)]
-        count = 0
         //---------------------------------------------------------------------------------------
         _ = tryMoves(player: .computer, page: page, level: 1, bestSequence: &bestSequence)
         //---------------------------------------------------------------------------------------
@@ -66,8 +63,6 @@ class Computer {
     }
     
     private func tryMoves(player: Player, page: Page, level: Int, bestSequence: inout [Move]) -> Int {
-        count += 1
-        print("\(count) - ", terminator: "")
         var bestScore = player == .computer ? -1000 : 1000  // computer seeks max deep score, player seeks min deep score
         let availableSequences = page.availableSequences()
         var thisLevelScores = [Int]()

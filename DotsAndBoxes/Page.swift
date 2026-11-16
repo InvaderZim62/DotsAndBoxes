@@ -129,40 +129,46 @@ struct Page: CustomStringConvertible {
     
     // all possible open moves, plus all possible consecutive box closures, followed by an open move
     func availableSequences() -> [[Move]] {
-        var sequences = [[Move]]()
         //----------------------------------------
-        sequences += availableSequences(in: boxes)
+        let (sequences, _) = availableSequences(in: boxes)
         //----------------------------------------
         return uniqueSequences(from: sequences)
     }
     
     // sequences of one-sided moves
-    private func availableSequences(in boxes: [[Box]]) -> [[Move]] {
+    private func availableSequences(in boxes: [[Box]]) -> ([[Move]], Bool) {
         var allSequences = [[Move]]()
+        var didBoxClose = false
         for move in availableOneSidedMoves(in: boxes) {
             // make move and its adjacent move on a copy of boxes;
             var boxesCopy = boxes
             boxesCopy[move.boxRowCol.row][move.boxRowCol.col].isLineOn[move.side] = true
-            var didBoxClose = boxesCopy[move.boxRowCol.row][move.boxRowCol.col].isClosed
+            didBoxClose = boxesCopy[move.boxRowCol.row][move.boxRowCol.col].isClosed
             if let adjacentMove = move.adjacentMove(on: self) {  // self needed for max rows and cols
                 boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isLineOn[adjacentMove.side] = true
                 didBoxClose = didBoxClose || boxesCopy[adjacentMove.boxRowCol.row][adjacentMove.boxRowCol.col].isClosed
             }
             if didBoxClose && isAnyBoxOpenIn(boxesCopy) {
                 // move closed a box - make another move (don't need to set boxes' owner)
-                //-----------------------------------------------
-                var sequences = availableSequences(in: boxesCopy)
-                //-----------------------------------------------
+                //--------------------------------------------------------------------
+                var (sequences, didDeeperBoxClose) = availableSequences(in: boxesCopy)
+                //--------------------------------------------------------------------
                 if !sequences.isEmpty {
                     // add move to front of each returned sequence, before adding to allSequences
                     sequences.indices.forEach { sequences[$0].insert(contentsOf: [move], at: 0) }
                 }
                 allSequences.append(contentsOf: sequences)
+                if !didDeeperBoxClose {
+                    // computer closed all possible boxes
+                    // note: this short-cut may prevent best possible computer move;
+                    //       commit c553c85 has optimal code (pure brute-force, but slow)
+                    return (allSequences, false)
+                }
             } else {
                 allSequences.append([move])  // move by itself is one sequence, if it doesn't close a box (or if closes last box)
             }
         }
-        return allSequences
+        return (allSequences, didBoxClose)
     }
     
     // eliminate sequences of the same moves in different order (giving same results)
@@ -175,7 +181,7 @@ struct Page: CustomStringConvertible {
         let uniqueSortedSequences = Array(Set(sortedSequences))
         let indicesOfUniqueSortedSequences = uniqueSortedSequences.map { sortedSequences.firstIndex(of: $0) }
         let uniqueSequences = indicesOfUniqueSortedSequences.map { sequences[$0!] }
-        print("\(uniqueSequences.count)/\(sequences.count)")
+//        print("\(uniqueSequences.count)/\(sequences.count)")
         return uniqueSequences
     }
 
