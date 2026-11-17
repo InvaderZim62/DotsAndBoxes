@@ -22,6 +22,10 @@ struct Page: CustomStringConvertible {
 //        computerWinTest()
     }
     
+    mutating func reset() {
+        boxes = Array(repeating: Array(repeating: Box(), count: boxCols), count: boxRows)
+    }
+    
     mutating func boxCloseTest() {
         guard !boxes.isEmpty else { return }
         boxes[0][0].isLineOn[.top] = true

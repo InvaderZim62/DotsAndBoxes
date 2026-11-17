@@ -29,6 +29,11 @@ class ViewController: UIViewController {
             }
         }
     }
+    var isComputerMoving = false {
+        didSet {
+            isComputerMoving ? spinner.startAnimating() : spinner.stopAnimating()
+        }
+    }
 
     @IBOutlet weak var pageView: PageView!
     @IBOutlet weak var messageLabel: UILabel!
@@ -40,7 +45,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         messageLabel.text = ""
         whoseTurn = .human
-        
+
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap))
         pageView.addGestureRecognizer(tap)
     }
@@ -95,13 +100,25 @@ class ViewController: UIViewController {
             case .tie:
                 messageLabel.text = "Tie game!"
             }
+        } else {
+            isGameOver = false
+            messageLabel.text = ""
         }
+    }
+    
+    @IBAction func restartSelected(_ sender: UIButton) {
+        guard !isComputerMoving else { return }
+        page.reset()
+        mostRecentMove = nil
+        checkProgress()
+        updateViewFromModel()
+        whoseTurn = .human
     }
     
     // MARK: - Computer
     
     private func computerMove() {
-        spinner.startAnimating()
+        isComputerMoving = true
         DispatchQueue.global(qos: .userInitiated).async {
             //-----------------------------------------------------------
             let moves = self.computer.bestMoveSequenceOn(page: self.page)
@@ -122,7 +139,7 @@ class ViewController: UIViewController {
                     print("Computer Move: \(move)")
                     print("----------------------------")
                     if index == moves.count - 1 {
-                        self.spinner.stopAnimating()
+                        self.isComputerMoving = false
                         if self.page.winner == nil {
                             self.whoseTurn.next()
                         }
