@@ -23,7 +23,7 @@ class ViewController: UIViewController {
     var pastBounds = CGRect.zero
     var whoseTurn: Player! {
         didSet {
-            turnLabel.text = "\(whoseTurn.rawValue.capitalized)'s turn"
+            turnLabel.text = "\(whoseTurn.rawValue)'s turn"
             if whoseTurn == .computer && !isGameOver {
                 computerMove()
             }
@@ -32,6 +32,7 @@ class ViewController: UIViewController {
 
     @IBOutlet weak var pageView: PageView!
     @IBOutlet weak var messageLabel: UILabel!
+    @IBOutlet weak var scoreLabel: UILabel!
     @IBOutlet weak var spinner: UIActivityIndicatorView!
     @IBOutlet weak var turnLabel: UILabel!
     
@@ -80,6 +81,7 @@ class ViewController: UIViewController {
    }
 
     private func checkProgress() {
+        scoreLabel.text = "Player: \(page.numberOfBoxes(for: .human)) - Computer: \(page.numberOfBoxes(for: .computer))"
         if let winner = page.winner {
             isGameOver = true
             turnLabel.text = ""
@@ -114,12 +116,12 @@ class ViewController: UIViewController {
                     _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
                     self.mostRecentMove = movePair[0]
                     self.updateViewFromModel()
+                    self.checkProgress()
                     print(self.page)
                     print("----------------------------")
                     print("Computer Move: \(move)")
                     print("----------------------------")
                     if index == moves.count - 1 {
-                        self.checkProgress()
                         self.spinner.stopAnimating()
                         if self.page.winner == nil {
                             self.whoseTurn.next()

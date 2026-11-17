@@ -225,7 +225,7 @@ struct Page: CustomStringConvertible {
         numberOfBoxes(for: player) - numberOfBoxes(for: player.other)
     }
     
-    private func numberOfBoxes(for player: Player) -> Int {
+    func numberOfBoxes(for player: Player) -> Int {
         boxes.flatMap { $0 }.filter { $0.owner == player }.count
     }
 

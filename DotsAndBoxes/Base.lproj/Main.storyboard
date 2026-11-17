@@ -30,14 +30,20 @@
                                 </constraints>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Computer won!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="I1T-uX-bPM">
-                                <rect key="frame" x="83" y="158" width="224" height="39"/>
+                                <rect key="frame" x="83" y="128" width="224" height="39"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="32"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Human's Turn" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d4m-hW-KQj">
-                                <rect key="frame" x="123.33333333333333" y="660" width="143.33333333333337" height="28.666666666666629"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Player's Turn" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d4m-hW-KQj">
+                                <rect key="frame" x="123.33333333333333" y="660" width="143.33333333333337" height="31.333333333333371"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Player: 0 - Computer: 0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="k26-mA-GuW">
+                                <rect key="frame" x="84.666666666666686" y="190.66666666666666" width="221" height="26.333333333333343"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -49,15 +55,18 @@
                             <constraint firstItem="I1T-uX-bPM" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="DpM-oM-hF0"/>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="SUt-1m-baL"/>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="top" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="50" id="UGV-ah-4l1"/>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="I1T-uX-bPM" secondAttribute="bottom" constant="50" id="bYl-Tk-dKX"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="200" id="bqJ-2B-URU"/>
+                            <constraint firstItem="k26-mA-GuW" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="fMu-Bb-wqk"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="vaN-8B-BIy" secondAttribute="trailing" constant="40" id="mda-d3-YCP"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="I1T-uX-bPM" secondAttribute="bottom" constant="80" id="nB1-LU-kZV"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="200" id="o7w-by-sqE"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="k26-mA-GuW" secondAttribute="bottom" constant="30" id="qDk-1i-bEF"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="messageLabel" destination="I1T-uX-bPM" id="jej-QG-kSz"/>
                         <outlet property="pageView" destination="vaN-8B-BIy" id="4K1-0Q-cq4"/>
+                        <outlet property="scoreLabel" destination="k26-mA-GuW" id="sbR-kI-5Jh"/>
                         <outlet property="spinner" destination="LGI-GH-IRm" id="Xnq-fa-4AI"/>
                         <outlet property="turnLabel" destination="d4m-hW-KQj" id="BMo-jW-Q3L"/>
                     </connections>

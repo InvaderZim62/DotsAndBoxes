@@ -8,8 +8,8 @@
 import Foundation
 
 enum Player: String, CaseIterable {
-    case human
-    case computer
+    case human = "Player"
+    case computer = "Computer"
     
     var other: Player {
         self == .human ? .computer : .human
