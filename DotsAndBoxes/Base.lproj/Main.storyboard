@@ -17,32 +17,34 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vaN-8B-BIy" customClass="PageView" customModule="DotsAndBoxes" customModuleProvider="target">
-                                <rect key="frame" x="15" y="250" width="360" height="360"/>
+                                <rect key="frame" x="40" y="242" width="310" height="360"/>
                                 <subviews>
                                     <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="LGI-GH-IRm">
-                                        <rect key="frame" x="161.66666666666666" y="161.66666666666669" width="37" height="37"/>
+                                        <rect key="frame" x="136.66666666666666" y="161.66666666666669" width="37" height="37"/>
                                     </activityIndicatorView>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="LGI-GH-IRm" firstAttribute="centerY" secondItem="vaN-8B-BIy" secondAttribute="centerY" id="0gO-PC-uLQ"/>
                                     <constraint firstItem="LGI-GH-IRm" firstAttribute="centerX" secondItem="vaN-8B-BIy" secondAttribute="centerX" id="0qB-e7-muy"/>
+                                    <constraint firstAttribute="width" constant="310" id="WCH-VI-MUd"/>
+                                    <constraint firstAttribute="height" constant="360" id="k6r-QO-S1j"/>
                                 </constraints>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Computer won!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="I1T-uX-bPM">
-                                <rect key="frame" x="83" y="131" width="224" height="39"/>
+                                <rect key="frame" x="83" y="123" width="224" height="39"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="32"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Player's Turn" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d4m-hW-KQj">
-                                <rect key="frame" x="123.33333333333333" y="660" width="143.33333333333337" height="31.333333333333371"/>
+                                <rect key="frame" x="123.33333333333333" y="652" width="143.33333333333337" height="31.333333333333371"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Player: 0 - Computer: 0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="k26-mA-GuW">
-                                <rect key="frame" x="84.666666666666686" y="193.66666666666666" width="221" height="26.333333333333343"/>
+                                <rect key="frame" x="84.666666666666686" y="185.66666666666666" width="221" height="26.333333333333343"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="22"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -60,17 +62,15 @@
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemGray6Color"/>
                         <constraints>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="15" id="6dN-7C-tgB"/>
                             <constraint firstItem="I1T-uX-bPM" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="DpM-oM-hF0"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="EDO-Fc-GYC" secondAttribute="bottom" id="Fmi-kd-gGU"/>
                             <constraint firstItem="EDO-Fc-GYC" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="KDl-Su-LVX"/>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="SUt-1m-baL"/>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="top" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="50" id="UGV-ah-4l1"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="200" id="bqJ-2B-URU"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="YjT-OC-L9L"/>
+                            <constraint firstItem="vaN-8B-BIy" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="dbY-dn-JNa"/>
                             <constraint firstItem="k26-mA-GuW" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="fMu-Bb-wqk"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="vaN-8B-BIy" secondAttribute="trailing" constant="15" id="mda-d3-YCP"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="I1T-uX-bPM" secondAttribute="bottom" constant="80" id="nB1-LU-kZV"/>
-                            <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="203" id="o7w-by-sqE"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="k26-mA-GuW" secondAttribute="bottom" constant="30" id="qDk-1i-bEF"/>
                         </constraints>
                     </view>

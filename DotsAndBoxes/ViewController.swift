@@ -21,7 +21,6 @@ class ViewController: UIViewController {
     let computer = Computer()
     var isGameOver = false
     var mostRecentMove: Move!
-    var pastBounds = CGRect.zero
     var whoseTurn: Player! {
         didSet {
             turnLabel.text = "\(whoseTurn.rawValue)'s turn"
@@ -51,15 +50,12 @@ class ViewController: UIViewController {
         pageView.addGestureRecognizer(tap)
     }
     
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        if view.bounds != pastBounds {
-            let boxRows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
-            let boxCols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
-            page = Page(boxRows: boxRows, boxCols: boxCols)
-            updateViewFromModel()
-            pastBounds = view.bounds
-        }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        let boxRows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
+        let boxCols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
+        page = Page(boxRows: boxRows, boxCols: boxCols)
+        updateViewFromModel()
     }
     
     private func updateViewFromModel() {
