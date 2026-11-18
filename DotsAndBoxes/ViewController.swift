@@ -130,13 +130,13 @@ class ViewController: UIViewController {
                     _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
                     self.mostRecentMove = movePair[0]
                     self.updateViewFromModel()
-                    self.checkProgress()
                     print(self.page)
                     print("----------------------------")
                     print("Computer Move: \(move)")
                     print("----------------------------")
                     if index == moves.count - 1 {
                         self.isComputerMoving = false
+                        self.checkProgress()
                         if self.page.winner == nil {
                             self.whoseTurn.next()
                         }

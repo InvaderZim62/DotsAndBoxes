@@ -65,7 +65,7 @@ class PageView: UIView {
                 let label = ownerLabels[rowCol]!
                 switch boxes[row][col].owner {
                 case .none: label.text = ""
-                case .human: label.text = "H"
+                case .human: label.text = "P"
                 case .computer: label.text = "C"
                 }
                 label.sizeToFit()

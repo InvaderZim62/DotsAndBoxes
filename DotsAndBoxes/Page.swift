@@ -241,7 +241,7 @@ struct Page: CustomStringConvertible {
     //   .---.   .---.   .
     // 1 |               |
     //   .   .---.---.   .
-    // 2         | H |
+    // 2         | P |
     //   .   .   .---.   .
     
     // draw top sides of top row boxes, left sides of left column boxes, and right and bottom sides of all boxes
@@ -263,7 +263,7 @@ struct Page: CustomStringConvertible {
                     midString += box.isLineOn[.left]! ? "|" : " "
                     bottomString += "."
                 }
-                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "H") "
+                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "P") "
                 midString += box.isLineOn[.right]! ? "|" : " "
                 bottomString += box.isLineOn[.bottom]! ? "---." : "   ."
             }
@@ -291,7 +291,7 @@ struct Page: CustomStringConvertible {
                     midString += box.isLineOn[.left]! ? "|" : " "
                     bottomString += "."
                 }
-                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "H") "
+                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "P") "
                 midString += box.isLineOn[.right]! ? "|" : " "
                 bottomString += box.isLineOn[.bottom]! ? "---." : "   ."
             }
@@ -310,7 +310,7 @@ struct Page: CustomStringConvertible {
     // 1 |                  |
     //   .   ..---..---..   .
     //   .   ..---..---..   .
-    // 2          || H ||
+    // 2          || P ||
     //   .   ..   ..---..   .
     
 //    // draw all sides of all boxes
@@ -326,7 +326,7 @@ struct Page: CustomStringConvertible {
 //                topString += box.isLineOn[.top]! ? ".---." : ".   ."
 //                bottomString += box.isLineOn[.bottom]! ? ".---." : ".   ."
 //                midString += box.isLineOn[.left]! ? "|" : " "
-//                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "H") "
+//                midString += box.owner == nil ? "   " : " \(box.owner! == .computer ? "C" : "P") "
 //                midString += box.isLineOn[.right]! ? "|" : " "
 //            }
 //            string += topString + midString + bottomString
