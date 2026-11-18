@@ -62,18 +62,10 @@ class Computer {
             thisLevelScores.append(score)
 
             if let winner = pageCopy.winner {
-                // game over - set score to extreme
-                switch winner {
-                case .computer:
-                    score = 1000
-                    if level == 1 {
-                        bestSequence = moveSequence
-                        return score  // next move wins - stop searching
-                    }
-                case .human:
-                    score = -1000
-                case .tie:
-                    score = 0  // pws: not sure about this
+                // game over
+                if winner == .computer && level == 1 {
+                    bestSequence = moveSequence
+                    return score  // one move to win - stop searching
                 }
                 thisLevelScores[thisLevelScores.endIndex - 1] = score  // replace this level score
             } else if level < Constant.searchDepth {
