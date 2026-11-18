@@ -151,7 +151,7 @@ class PageView: UIView {
             line.move(to: pointA)
             line.addLine(to: pointB)
             color.setStroke()
-            line.lineWidth = 3
+            line.lineWidth = Constant.lineWidth
             line.stroke()
         }
     }

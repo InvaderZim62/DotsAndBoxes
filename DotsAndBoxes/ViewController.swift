@@ -8,7 +8,8 @@
 import UIKit
 
 struct Constant {
-    static let dotRadius: CGFloat = 3
+    static let lineWidth: CGFloat = 3.4
+    static let dotRadius: CGFloat = 3.4
     static let dotSpacing: CGFloat = 50
     static let searchDepth: Int = 3
     static var moveDelay: TimeInterval = 0.5
