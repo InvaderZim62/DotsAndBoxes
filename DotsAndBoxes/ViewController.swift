@@ -129,6 +129,7 @@ class ViewController: UIViewController {
                     }
                     _ = self.page.setLinesForMoves(movePair, for: .computer, isToggle: false)
                     self.mostRecentMove = movePair[0]
+                    self.checkProgress()  // leave here, to update score label
                     self.updateViewFromModel()
                     print(self.page)
                     print("----------------------------")
@@ -136,7 +137,6 @@ class ViewController: UIViewController {
                     print("----------------------------")
                     if index == moves.count - 1 {
                         self.isComputerMoving = false
-                        self.checkProgress()
                         if self.page.winner == nil {
                             self.whoseTurn.next()
                         }
