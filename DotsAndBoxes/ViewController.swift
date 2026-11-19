@@ -31,7 +31,6 @@ class ViewController: UIViewController, ComputerDelegate {
     }
     var isComputerMoving = false {
         didSet {
-            isComputerMoving ? spinner.startAnimating() : spinner.stopAnimating()
             progressBar.progress = 0
             progressBar.isHidden = !isComputerMoving
         }
@@ -40,7 +39,6 @@ class ViewController: UIViewController, ComputerDelegate {
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var scoreLabel: UILabel!
     @IBOutlet weak var pageView: PageView!
-    @IBOutlet weak var spinner: UIActivityIndicatorView!
     @IBOutlet weak var progressBar: UIProgressView!
     @IBOutlet weak var turnLabel: UILabel!
     

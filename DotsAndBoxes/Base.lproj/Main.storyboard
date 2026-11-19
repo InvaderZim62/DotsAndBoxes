@@ -18,15 +18,8 @@
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vaN-8B-BIy" customClass="PageView" customModule="DotsAndBoxes" customModuleProvider="target">
                                 <rect key="frame" x="40" y="242" width="310" height="360"/>
-                                <subviews>
-                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="LGI-GH-IRm">
-                                        <rect key="frame" x="136.66666666666666" y="161.66666666666669" width="37" height="37"/>
-                                    </activityIndicatorView>
-                                </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
-                                    <constraint firstItem="LGI-GH-IRm" firstAttribute="centerY" secondItem="vaN-8B-BIy" secondAttribute="centerY" id="0gO-PC-uLQ"/>
-                                    <constraint firstItem="LGI-GH-IRm" firstAttribute="centerX" secondItem="vaN-8B-BIy" secondAttribute="centerX" id="0qB-e7-muy"/>
                                     <constraint firstAttribute="width" constant="310" id="WCH-VI-MUd"/>
                                     <constraint firstAttribute="height" constant="360" id="k6r-QO-S1j"/>
                                 </constraints>
@@ -85,7 +78,6 @@
                         <outlet property="pageView" destination="vaN-8B-BIy" id="4K1-0Q-cq4"/>
                         <outlet property="progressBar" destination="V6c-FH-fqw" id="0fu-kL-EUY"/>
                         <outlet property="scoreLabel" destination="k26-mA-GuW" id="sbR-kI-5Jh"/>
-                        <outlet property="spinner" destination="LGI-GH-IRm" id="Xnq-fa-4AI"/>
                         <outlet property="turnLabel" destination="d4m-hW-KQj" id="BMo-jW-Q3L"/>
                     </connections>
                 </viewController>
