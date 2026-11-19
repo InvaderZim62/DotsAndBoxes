@@ -119,7 +119,7 @@ class ViewController: UIViewController, ComputerDelegate {
     
     func reportProgress(_ progress: Float) {
         DispatchQueue.main.async {
-            self.progressBar.setProgress(progress, animated: false)
+            self.progressBar.setProgress(progress, animated: true)
         }
     }
     
