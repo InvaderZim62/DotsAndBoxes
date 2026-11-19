@@ -56,6 +56,7 @@ class Computer {
         var deeperLevelScores = [Int]()
         var moveCount = 99
         if level == 1 {
+            // save number of level 1 moves, to compute percentage for progress bar
             moveCount = availableSequences.count
         }
         for (index, moveSequence) in availableSequences.enumerated() {

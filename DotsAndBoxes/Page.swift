@@ -18,22 +18,14 @@ struct Page: CustomStringConvertible {
         self.boxRows = boxRows
         self.boxCols = boxCols
         boxes = Array(repeating: Array(repeating: Box(), count: boxCols), count: boxRows)
-//        boxCloseTest()
-//        computerWinTest()
+//        setupTest()
     }
     
     mutating func reset() {
         boxes = Array(repeating: Array(repeating: Box(), count: boxCols), count: boxRows)
     }
     
-    mutating func boxCloseTest() {
-        guard !boxes.isEmpty else { return }
-        boxes[0][0].isLineOn[.top] = true
-        boxes[0][0].isLineOn[.bottom] = true
-        boxes[1][0].isLineOn[.top] = true
-    }
-    
-    mutating func computerWinTest() {
+    mutating func setupTest() {
         guard !boxes.isEmpty else { return }
         closeBox(RowCol(row: 0, col: 0), for: .computer)
         closeBox(RowCol(row: 0, col: 1), for: .human)
@@ -133,9 +125,9 @@ struct Page: CustomStringConvertible {
     
     // all possible open moves, plus all possible consecutive box closures, followed by an open move
     func availableSequences() -> [[Move]] {
-        //----------------------------------------
+        //------------------------------------------------
         let (sequences, _) = availableSequences(in: boxes)
-        //----------------------------------------
+        //------------------------------------------------
         return uniqueSequences(from: sequences)
     }
     
@@ -176,16 +168,12 @@ struct Page: CustomStringConvertible {
     }
     
     // eliminate sequences of the same moves in different order (giving same results)
-    // notes:
-    // - the unique sequences must be returned in their original order
-    // - near end of game for 5x6 dots using searchDepth 2, there can be
-    //   2 million sequences (~2500 unique), resulting in extremely slow play
+    // note: the unique sequences must be returned in their original order
     private func uniqueSequences(from sequences: [[Move]]) -> [[Move]] {
         let sortedSequences = sequences.map { $0.sorted() }
         let uniqueSortedSequences = Array(Set(sortedSequences))
         let indicesOfUniqueSortedSequences = uniqueSortedSequences.map { sortedSequences.firstIndex(of: $0) }
         let uniqueSequences = indicesOfUniqueSortedSequences.map { sequences[$0!] }
-//        print("\(uniqueSequences.count)/\(sequences.count)")
         return uniqueSequences
     }
 
@@ -224,7 +212,7 @@ struct Page: CustomStringConvertible {
         return moves
     }
     
-    // higher is better
+    // higher is better for player
     func netScore(for player: Player) -> Int {
         numberOfBoxes(for: player) - numberOfBoxes(for: player.other)
     }
@@ -300,7 +288,7 @@ struct Page: CustomStringConvertible {
         return string
     }
 
-    // use next version of description for more thorough debugging
+    // use next version of description to verify adjacent sides are set
     
     //     0    1    2    3
     //   .---..   ..   ..---.

@@ -66,6 +66,8 @@ class ViewController: UIViewController, ComputerDelegate {
         pageView.boxes = page.boxes
     }
     
+    // add line between closest two points to tap location;
+    // set computer's turn, if no boxes were closed
     @objc private func handleTap(recognizer: UITapGestureRecognizer) {
         guard whoseTurn == .human, isGameOver == false else { return }
         let location = recognizer.location(in: pageView)
@@ -83,8 +85,9 @@ class ViewController: UIViewController, ComputerDelegate {
         if !isBoxClosed {
             whoseTurn.next()
         }
-   }
+    }
 
+    // update scores and check for winner
     private func checkProgress() {
         scoreLabel.text = "Player: \(page.numberOfBoxes(for: .human))            Computer: \(page.numberOfBoxes(for: .computer))"
         if let winner = page.winner {
