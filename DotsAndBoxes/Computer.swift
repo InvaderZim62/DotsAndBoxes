@@ -71,10 +71,10 @@ class Computer {
             var score = pageCopy.netScore(for: player)
             thisLevelScores.append(score)
 
-            if let winner = pageCopy.winner {
-                // game over
-                if winner == .computer && level == 1 {
-                    delegate?.reportProgress(1)
+            if pageCopy.winner != nil {
+                // game ending move
+                if level == 1 {
+                    delegate?.reportProgress(1.0)
                     bestSequence = moveSequence
                     return score  // one move to win - stop searching
                 }

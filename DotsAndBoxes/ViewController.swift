@@ -44,6 +44,7 @@ class ViewController: UIViewController, ComputerDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        computer.delegate = self
         messageLabel.text = ""
         isComputerMoving = false
         whoseTurn = .human
@@ -57,7 +58,6 @@ class ViewController: UIViewController, ComputerDelegate {
         let boxRows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
         let boxCols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
         page = Page(boxRows: boxRows, boxCols: boxCols)
-        computer.delegate = self
         updateViewFromModel()
     }
     
