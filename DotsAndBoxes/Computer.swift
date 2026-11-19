@@ -33,13 +33,19 @@
 
 import UIKit
 
+protocol ComputerDelegate: AnyObject {
+    func reportProgress(_ progress: Float)
+}
+
 class Computer {
+    
+    weak var delegate: ComputerDelegate?
 
     func bestMoveSequenceOn(page: Page) -> [Move] {
         var bestSequence = [Move(boxRowCol: .zero, side: .top)]
-        //---------------------------------------------------------------------------------------
+        //--------------------------------------------------------------------------------
         _ = tryMoves(player: .computer, page: page, level: 1, bestSequence: &bestSequence)
-        //---------------------------------------------------------------------------------------
+        //--------------------------------------------------------------------------------
         return bestSequence
     }
     
@@ -48,7 +54,11 @@ class Computer {
         let availableSequences = page.availableSequences()
         var thisLevelScores = [Int]()
         var deeperLevelScores = [Int]()
-        for moveSequence in availableSequences {
+        var moveCount = 99
+        if level == 1 {
+            moveCount = availableSequences.count
+        }
+        for (index, moveSequence) in availableSequences.enumerated() {
             var pageCopy = page  // use a fresh copy before making each move
             for move in moveSequence {
                 var movePair = [move]
@@ -64,18 +74,20 @@ class Computer {
             if let winner = pageCopy.winner {
                 // game over
                 if winner == .computer && level == 1 {
+                    delegate?.reportProgress(1)
                     bestSequence = moveSequence
                     return score  // one move to win - stop searching
                 }
                 thisLevelScores[thisLevelScores.endIndex - 1] = score  // replace this level score
             } else if level < Constant.searchDepth {
                 // not at search depth - go to next level (else keep this level score)
-                //---------------------------------------------------------------------------------------------
+                //---------------------------------------------------------------------------------------------------
                 score = tryMoves(player: player.other, page: pageCopy, level: level + 1, bestSequence: &bestSequence)
-                //---------------------------------------------------------------------------------------------
+                //---------------------------------------------------------------------------------------------------
                 deeperLevelScores.append(score)
             }
             if level == 1 {
+                delegate?.reportProgress(Float(index) / Float(moveCount))
                 // save best move (as well as best score), if level 1
                 if score == bestScore {
                     if Bool.random() {  // don't always make same moves

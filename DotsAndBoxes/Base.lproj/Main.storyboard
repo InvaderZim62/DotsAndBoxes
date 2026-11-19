@@ -58,6 +58,9 @@
                                     <action selector="restartSelected:" destination="BYZ-38-t0r" eventType="touchUpInside" id="wuM-0D-bud"/>
                                 </connections>
                             </button>
+                            <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="V6c-FH-fqw">
+                                <rect key="frame" x="48" y="618" width="294" height="4"/>
+                            </progressView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemGray6Color"/>
@@ -67,16 +70,20 @@
                             <constraint firstItem="EDO-Fc-GYC" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="KDl-Su-LVX"/>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="SUt-1m-baL"/>
                             <constraint firstItem="d4m-hW-KQj" firstAttribute="top" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="50" id="UGV-ah-4l1"/>
+                            <constraint firstItem="V6c-FH-fqw" firstAttribute="top" secondItem="vaN-8B-BIy" secondAttribute="bottom" constant="16" id="YJ2-ed-Q76"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="YjT-OC-L9L"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="dbY-dn-JNa"/>
                             <constraint firstItem="k26-mA-GuW" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="fMu-Bb-wqk"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="I1T-uX-bPM" secondAttribute="bottom" constant="80" id="nB1-LU-kZV"/>
+                            <constraint firstItem="V6c-FH-fqw" firstAttribute="trailing" secondItem="vaN-8B-BIy" secondAttribute="trailing" constant="-8" id="p9M-Cq-mDg"/>
                             <constraint firstItem="vaN-8B-BIy" firstAttribute="top" secondItem="k26-mA-GuW" secondAttribute="bottom" constant="30" id="qDk-1i-bEF"/>
+                            <constraint firstItem="V6c-FH-fqw" firstAttribute="leading" secondItem="vaN-8B-BIy" secondAttribute="leading" constant="8" id="x9Y-cm-lsM"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="messageLabel" destination="I1T-uX-bPM" id="jej-QG-kSz"/>
                         <outlet property="pageView" destination="vaN-8B-BIy" id="4K1-0Q-cq4"/>
+                        <outlet property="progressBar" destination="V6c-FH-fqw" id="0fu-kL-EUY"/>
                         <outlet property="scoreLabel" destination="k26-mA-GuW" id="sbR-kI-5Jh"/>
                         <outlet property="spinner" destination="LGI-GH-IRm" id="Xnq-fa-4AI"/>
                         <outlet property="turnLabel" destination="d4m-hW-KQj" id="BMo-jW-Q3L"/>

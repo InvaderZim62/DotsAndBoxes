@@ -15,7 +15,7 @@ struct Constant {
     static var moveDelay: TimeInterval = 0.5
 }
 
-class ViewController: UIViewController {
+class ViewController: UIViewController, ComputerDelegate {
     
     var page = Page()
     let computer = Computer()
@@ -32,18 +32,22 @@ class ViewController: UIViewController {
     var isComputerMoving = false {
         didSet {
             isComputerMoving ? spinner.startAnimating() : spinner.stopAnimating()
+            progressBar.progress = 0
+            progressBar.isHidden = !isComputerMoving
         }
     }
 
-    @IBOutlet weak var pageView: PageView!
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var scoreLabel: UILabel!
+    @IBOutlet weak var pageView: PageView!
     @IBOutlet weak var spinner: UIActivityIndicatorView!
+    @IBOutlet weak var progressBar: UIProgressView!
     @IBOutlet weak var turnLabel: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         messageLabel.text = ""
+        isComputerMoving = false
         whoseTurn = .human
 
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap))
@@ -55,6 +59,7 @@ class ViewController: UIViewController {
         let boxRows = Int(pageView.bounds.height / (Constant.dotSpacing)) - 1
         let boxCols = Int(pageView.bounds.width / (Constant.dotSpacing)) - 1
         page = Page(boxRows: boxRows, boxCols: boxCols)
+        computer.delegate = self
         updateViewFromModel()
     }
     
@@ -110,6 +115,14 @@ class ViewController: UIViewController {
         checkProgress()
         updateViewFromModel()
         whoseTurn = .human
+    }
+    
+    // MARK: - ComputerDelegate
+    
+    func reportProgress(_ progress: Float) {
+        DispatchQueue.main.async {
+            self.progressBar.setProgress(progress, animated: false)
+        }
     }
     
     // MARK: - Computer
