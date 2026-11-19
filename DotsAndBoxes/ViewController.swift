@@ -86,7 +86,7 @@ class ViewController: UIViewController, ComputerDelegate {
    }
 
     private func checkProgress() {
-        scoreLabel.text = "Player: \(page.numberOfBoxes(for: .human)) - Computer: \(page.numberOfBoxes(for: .computer))"
+        scoreLabel.text = "Player: \(page.numberOfBoxes(for: .human))            Computer: \(page.numberOfBoxes(for: .computer))"
         if let winner = page.winner {
             isGameOver = true
             turnLabel.text = ""
